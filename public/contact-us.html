@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact Us | JSW Motors × Gautam Modi Group</title>
-<meta name="description" content="Contact JSW Motors Modi: call us, find our showrooms in Thane and Kalyan and our Thane workshop, or register your interest in JSW Motors.">
+<meta name="description" content="Contact JSW Motors Modi: call us, find our showrooms in Thane and Kalyan and our Thane workshop, or register your interest in the JSW Combat.">
 <meta name="theme-color" content="#ebeae6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,22 +315,20 @@ footer .soc a:hover svg{fill:var(--g30)}
 .loc-head{display:flex;align-items:center;gap:18px}
 .loc-head span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--g30);white-space:nowrap}
 .loc-head i{flex:1;height:1px;background:linear-gradient(90deg,var(--accent),#ffffff14 30%,transparent)}
-.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(26px,4vh,40px)}
-.loc{position:relative;display:flex;flex-direction:column;padding:clamp(24px,2.4vw,34px);border:1px solid #ffffff17;border-radius:8px;overflow:hidden;
-  background:linear-gradient(165deg,#121a1dcc 0%,#080b0cd9 60%);backdrop-filter:blur(8px);transition:border-color .4s,transform .5s var(--ease)}
-.loc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent) 30%,#eef7f7 55%,var(--accent) 75%,transparent);opacity:.75}
-.loc::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#5da0b31f,transparent 65%);pointer-events:none}
-.loc:hover{border-color:#5da0b366;transform:translateY(-4px)}
-.loc .top{display:flex;align-items:center;justify-content:space-between}
-.loc .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #e0242c55;background:#e0242c12}
-.loc .ic svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.loc .n{font-size:12px;letter-spacing:.2em;color:var(--g50);font-stretch:125%;font-variation-settings:"wdth" 125}
-.loc .tag{margin-top:24px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-.loc h3{margin-top:10px;font-size:clamp(17px,1.45vw,21px);letter-spacing:.04em;line-height:1.2}
-.loc h3 small{display:block;margin-top:6px;font-size:11px;letter-spacing:.16em;color:var(--g30)}
-.loc address{font-style:normal;margin-top:20px;padding-top:18px;border-top:1px solid #ffffff12;font-size:14px;color:var(--g10);line-height:1.7;display:flex;gap:12px}
-.loc address svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--g30);fill:none;stroke-width:1.5}
-@media(max-width:1000px){.locs{grid-template-columns:1fr 1fr}}
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(40px,7vh,70px)}
+.loc{position:relative;display:flex;flex-direction:column;padding:clamp(24px,2.4vw,36px);border:1px solid #ffffff17;border-radius:6px;background:linear-gradient(160deg,#11171acc,#070a0bd9);backdrop-filter:blur(8px);transition:border-color .4s,transform .4s var(--ease)}
+.loc:hover{border-color:#5da0b380;transform:translateY(-4px)}
+.loc .top{display:none}
+.loc .tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.loc h3{margin-top:14px;font-size:clamp(17px,1.5vw,22px);letter-spacing:.04em;line-height:1.2}
+.loc h3 small{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--g30)}
+.loc address{font-style:normal;margin-top:18px;font-size:14px;color:var(--g10);line-height:1.65;flex:1}
+.directions{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .25s ease}
+.directions svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.directions:hover{color:#fff}
+.directions:hover svg{transform:translate(2px,-2px)}
+.directions:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+@media(max-width:1100px){.locs{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
   #c-hero{height:auto;min-height:62vh;padding-top:120px}
   .c-photo img{object-position:60% 44%}
@@ -362,8 +360,9 @@ footer .soc a:hover svg{fill:var(--g30)}
 .menu-open .mnav a.l:nth-child(1){transition-delay:.08s}
 .menu-open .mnav a.l:nth-child(2){transition-delay:.14s}
 .menu-open .mnav a.l:nth-child(3){transition-delay:.2s}
-.menu-open .mnav .reg{transition-delay:.26s}
-.menu-open .mnav small{transition-delay:.32s}
+.menu-open .mnav a.l:nth-child(4){transition-delay:.26s}
+.menu-open .mnav .reg{transition-delay:.32s}
+.menu-open .mnav small{transition-delay:.38s}
 body.menu-open{overflow:hidden}
 @media(max-width:900px){.menu-btn{display:block}}
 @media(min-width:901px){.mnav{display:none}}
@@ -601,6 +600,7 @@ html{scroll-padding-top:48px}
   <a class="brand" href="/" aria-label="JSW Motors home"><img src="assets/jsw-motors-logo.png" alt="JSW Motors" width="2000" height="294"></a>
   <nav class="links" aria-label="Primary">
     <a href="/">The Vision</a>
+    <a href="/combat">Combat</a>
     <a href="/about-us">About Us</a>
     <a href="/contact-us" aria-current="page">Contact Us</a>
   </nav>
@@ -612,6 +612,7 @@ html{scroll-padding-top:48px}
 
 <nav class="mnav" id="mnav" aria-label="Menu" aria-hidden="true">
   <a class="l" href="/">The Vision</a>
+  <a class="l" href="/combat">Combat</a>
   <a class="l" href="/about-us">About Us</a>
   <a class="l" href="/contact-us" aria-current="page">Contact Us</a>
   <a class="reg" href="#c-form">Register interest</a>
@@ -628,7 +629,7 @@ html{scroll-padding-top:48px}
       <span class="mask"><span style="--d:150">Connect</span></span>
       <span class="mask"><span style="--d:300">with us.</span></span>
     </h1>
-    <p class="lead" data-r style="--d:600">For enquiries about JSW Motors, connect with Gautam Modi Group.</p>
+    <p class="lead" data-r style="--d:600">For enquiries about JSW Motors and the JSW Combat, connect with Gautam Modi Group.</p>
   </div>
   <a class="c-cue" href="#c-form" aria-label="Scroll to the next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
@@ -638,21 +639,21 @@ html{scroll-padding-top:48px}
   <div class="in">
     <div class="c-help">
       <h2 class="wide" data-r style="--d:100">We’re here to help you.</h2>
-      <p class="lead" data-r style="--d:240">Have a question, need assistance, or want to be first in line for the JSW Motors launch? Leave your details and our team will get in touch.</p>
+      <p class="lead" data-r style="--d:240">Have a question about the JSW Combat, or need assistance? Leave your details and our team will get in touch.</p>
       <div class="phone" data-r style="--d:320"><small>Prefer to talk?</small><a href="tel:+917567006665"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>+91 75670 06665</a></div>
     </div>
     <div class="c-div" aria-hidden="true"></div>
     <div class="box" id="box" data-r style="--d:200">
-      <h3 class="t wide">Be among the first to hear about JSW Motors.</h3>
+      <h3 class="t wide">Leave your details.</h3>
       <form id="form" novalidate>
         <div class="f"><input id="fname" name="name" placeholder=" " autocomplete="name" required><label for="fname">Full Name</label><small>Please enter your name</small></div>
         <div class="f"><input id="fphone" name="mobile" placeholder=" " type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required><label for="fphone">Mobile Number</label><small>Enter a valid 10-digit mobile number</small></div>
         <div class="f full"><input id="fcity" name="city" placeholder=" " autocomplete="address-level2" required><label for="fcity">City</label><small>Please enter your city</small></div>
-        <button class="submit" type="submit">Register interest <svg viewBox="0 0 30 11"><path d="M0 5.5h28M23 1l5 4.5-5 4.5" stroke-width="1.2"/></svg></button>
-        <label class="consent" id="consent"><input type="checkbox" id="fconsent"><span>I agree to receive updates from Gautam Modi Group. See our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <button class="submit" type="submit">Submit <svg viewBox="0 0 30 11"><path d="M0 5.5h28M23 1l5 4.5-5 4.5" stroke-width="1.2"/></svg></button>
+        <label class="consent" id="consent"><input type="checkbox" id="fconsent"><span>I agree to Gautam Modi Group contacting me about JSW Motors launches, reservations and offers by phone, SMS, WhatsApp or email. See our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
         <p class="formerr" id="formError" role="alert" hidden></p>
       </form>
-      <div class="ok" role="status"><h3>You’re on the list.</h3><p>Thank you. We’ll keep you updated on the launch of JSW Motors.</p></div>
+      <div class="ok" role="status"><h3>Thank you.</h3><p>We’ve received your details and our team will be in touch.</p></div>
     </div>
   </div>
 </section>
@@ -663,22 +664,22 @@ html{scroll-padding-top:48px}
     <h2 class="wide" data-r>Our locations</h2>
     <div class="locs">
       <article class="loc" data-r style="--d:150">
-        <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="n">01</span></div>
         <span class="tag">Showroom</span>
         <h3 class="wide">JSW Motors Modi Thane<small>Times Square</small></h3>
-        <address><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Plot no. A11, B17, Lal Bahadur Shastri Marg, next to MIDC Colony, near Raheja Gardens, Thane, Maharashtra 400604</span></address>
+        <address>Plot no. A11, B17, Lal Bahadur Shastri Marg, next to MIDC Colony, near Raheja Gardens, Thane, Maharashtra 400604</address>
+        <a class="directions" href="https://maps.app.goo.gl/xpUJgGy7Shi7xJ1s6" target="_blank" rel="noopener noreferrer">Get directions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M8 4h12v12"/></svg></a>
       </article>
       <article class="loc" data-r style="--d:260">
-        <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="n">02</span></div>
         <span class="tag">Showroom</span>
         <h3 class="wide">JSW Motors Modi Kalyan<small>Atlantic</small></h3>
-        <address><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Kalyan-Bhiwandi Road, near Ved Hospital, Jambhulwadi, Kon, Kongaon, Kalyan, Maharashtra 421311</span></address>
+        <address>Kalyan-Bhiwandi Road, near Ved Hospital, Jambhulwadi, Kon, Kongaon, Kalyan, Maharashtra 421311</address>
+        <a class="directions" href="https://maps.app.goo.gl/kxnPqBPn78H7dpFK9" target="_blank" rel="noopener noreferrer">Get directions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M8 4h12v12"/></svg></a>
       </article>
       <article class="loc" data-r style="--d:370">
-        <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg></span><span class="n">03</span></div>
         <span class="tag">Service workshop</span>
         <h3 class="wide">JSW Motors Modi Thane<small>Workshop</small></h3>
-        <address><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Unit S, Kothari Compound, Manpada, Thane West, Thane, Maharashtra 400607</span></address>
+        <address>Unit S, Kothari Compound, Manpada, Thane West, Thane, Maharashtra 400607</address>
+        <a class="directions" href="https://maps.app.goo.gl/vYiTgundsQ7rPuFd9" target="_blank" rel="noopener noreferrer">Get directions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M8 4h12v12"/></svg></a>
       </article>
     </div>
   </div>
@@ -696,6 +697,7 @@ html{scroll-padding-top:48px}
       <a href="https://www.instagram.com/jswmotors_modi.thane?cnvx=dG9memxjNmYyZGh4&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3ZM17 6a1.1 1.1 0 1 0 1.1 1.1A1.1 1.1 0 0 0 17 6Z"/><path d="M16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6Zm4.3 14A4.3 4.3 0 0 1 16 20.3H8A4.3 4.3 0 0 1 3.7 16V8A4.3 4.3 0 0 1 8 3.7h8A4.3 4.3 0 0 1 20.3 8Z"/></svg></a>
       <a href="https://www.linkedin.com/company/jswmotors-modi-thane/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1c.5-1 1.9-2 3.9-2 4.1 0 4.9 2.7 4.9 6.2V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4Z"/></svg></a>
       <a href="https://www.facebook.com/share/1KvKfsXPmi/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+      <a href="https://www.youtube.com/@jswmotorsindia" target="_blank" rel="noopener noreferrer" aria-label="JSW Motors on YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.7 3Z"/></svg></a>
     </div>
     <div class="copy">© 2026 JSW Motors · Brought closer to you by Gautam Modi Group</div>
     <div class="copy owner">Owned by Modi Agencies Private Limited</div>
@@ -754,16 +756,22 @@ form.addEventListener('submit',async e=>{
   if(!ok)return;
   // Google Apps Script web app (writes a row to Google Sheets)
   const SHEETS_URL='https://script.google.com/macros/s/AKfycbxtNzAHkoPLRH1aBq5rsvm4lL5ZnAVKrHlhITBl4ANf_7kLqm4pIIlojcjGh2vMsyA/exec';
+  const WEBHOOK_URL='https://n8n.fiaxe.com/webhook/d05b4905-80c1-407e-9aaf-88af68151d7b';
   const formData={
     fullName:fname.value.trim(),
     mobileNumber:fphone.value.replace(/[^0-9]/g,'').slice(-10),
-    city:fcity.value.trim()
+    city:fcity.value.trim(),
+    formSource:'contact-us-page'
   };
   const btn=form.querySelector('.submit'),errBox=document.getElementById('formError');
   errBox.hidden=true;btn.disabled=true;
   try{
-    // text/plain keeps this a "simple" request, so the browser sends no CORS preflight (Apps Script can't answer one)
-    await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify(formData),headers:{'Content-Type':'text/plain'}});
+    // text/plain keeps both submissions "simple", avoiding a CORS preflight while the same lead is sent to Sheets and n8n.
+    const responses=await Promise.all([
+      fetch(SHEETS_URL,{method:'POST',body:JSON.stringify(formData),headers:{'Content-Type':'text/plain'}}),
+      fetch(WEBHOOK_URL,{method:'POST',body:JSON.stringify(formData),headers:{'Content-Type':'text/plain'}})
+    ]);
+    if(responses.some(response=>!response.ok))throw new Error('Submission was not accepted');
   }catch(err){
     console.error(err);
     errBox.textContent='Something went wrong, please try again.';errBox.hidden=false;

@@ -18,6 +18,7 @@ const PAGES = {
   '/terms-and-conditions': 'terms-and-conditions.html',
   '/about-us': 'about-us.html',
   '/contact-us': 'contact-us.html',
+  '/combat': 'combat.html',
 };
 
 const MIME = {
