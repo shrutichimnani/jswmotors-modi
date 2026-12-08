@@ -3,6 +3,15 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { handleLead } = require('./lib/lead');
+
+// Load .env (KEY=value lines) without overriding variables already set.
+try {
+  for (const line of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/i.exec(line);
+    if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+  }
+} catch {}
 
 const PORT = process.env.PORT || 5173;
 const ROOT = __dirname;
@@ -114,7 +123,24 @@ const server = http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { return send(res, 400, 'Bad request'); }
 
-  if (pathname === '/api/register' || (pathname === '/' && req.method === 'POST')) {
+  if (pathname === '/api/config') {
+    return json(res, 200, { turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '' });
+  }
+  if (pathname === '/api/submit') {
+    if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'Method not allowed.' });
+    const ip = req.socket.remoteAddress || '';
+    if (limited(ip)) return json(res, 429, { ok: false, error: 'Too many requests. Please try again later.' });
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > 10 * 1024) return req.destroy(); chunks.push(c); });
+    req.on('end', async () => {
+      let body;
+      try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return json(res, 400, { ok: false, error: 'Invalid request.' }); }
+      const out = await handleLead(body, ip, process.env);
+      json(res, out.status, out.body);
+    });
+    return;
+  }
+  if (pathname === '/api/register' ||(pathname === '/' && req.method === 'POST')) {
     if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'Method not allowed.' });
     return handleRegister(req, res);
   }
