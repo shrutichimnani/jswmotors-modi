@@ -1,5 +1,11 @@
+# Next.js on Netlify. The adapter is declared explicitly: automatic detection did not
+# run for this site, which left the raw .next folder deployed as static files (404 on /).
 [build]
-  publish = "public"
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
 
 [[headers]]
   for = "/*"
@@ -11,4 +17,4 @@
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
