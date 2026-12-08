@@ -1,21 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms &amp; Conditions | JSW Motors</title>
-<meta name="description" content="Terms and conditions for using the JSW Motors website operated by Gautam Modi Group.">
-<meta name="theme-color" content="#ebeae6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
-<style>
 :root{--bg:#050607;--white:#fff;--g10:#e6e6e6;--g30:#b3b3b3;--g50:#808080;--g70:#4d4d4d;--accent:#e0242c;--font:'new-science','Anek Latin',Arial,sans-serif;--pad:clamp(24px,6vw,96px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:var(--font);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit}
-.bgimg{position:fixed;inset:0;z-index:0;background:#000 url("assets/frames/f089.jpg") center/cover no-repeat;opacity:.55}
+.bgimg{position:fixed;inset:0;z-index:0;background:#000 url("/assets/frames/f089.jpg") center/cover no-repeat;opacity:.55}
 .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.65) 40%,rgba(0,0,0,.9))}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);background:linear-gradient(#050607e6,#050607a0 70%,transparent);backdrop-filter:blur(10px)}
 header img{height:28px;width:auto;display:block}
@@ -138,67 +126,3 @@ header img{transition:filter .3s ease}
 
 /* ---------- links like /#register: land the section's heading just below the fixed header ---------- */
 html{scroll-padding-top:48px}
-</style>
-</head>
-<body>
-<div class="bgimg"></div>
-<header>
-  <a href="/" aria-label="JSW Motors home"><img src="assets/jsw-motors-logo.png" alt="JSW Motors" width="2000" height="294"></a>
-  <a class="btn-pill" href="/#register">Register Interest</a>
-</header>
-
-<main>
-  <h1>Terms &amp; Conditions</h1>
-  <div class="rule"></div>
-  <p class="meta">Last updated: 4 December 2026</p>
-
-  <p>These Terms &amp; Conditions apply to your use of this website, which is operated by Gautam Modi Group (“<strong>we</strong>”, “<strong>us</strong>”) to share information about JSW Motors and to let you register your interest or send an enquiry. By using this website you agree to these terms. If you do not agree, please do not use it.</p>
-
-  <h2>1. About this website</h2>
-  <p>This website gives general information about JSW Motors and its vehicles, including the JSW Combat. JSW Motors is a brand of the JSW Group. Gautam Modi Group is an automobile dealership group bringing JSW Motors closer to customers. Nothing on this website is an offer to sell, a booking or a reservation.</p>
-
-  <h2>2. Registering your interest</h2>
-  <ul>
-    <li>Registering your interest means you would like to hear from us about JSW Motors and its vehicles. It does not create any obligation to buy, and it does not book or reserve a vehicle.</li>
-    <li>You must give accurate details and your own mobile number.</li>
-    <li>By ticking the consent box you agree that we may contact you by phone, SMS, WhatsApp or email about JSW Motors launches, reservations and offers, as explained in our <a class="l" href="/privacy-policy">Privacy Policy</a>. You can withdraw this consent at any time.</li>
-  </ul>
-
-  <h2>3. Product information</h2>
-  <p>Vehicle specifications, features, colours and prices on this website are based on information published by JSW Motors and may change without notice. Prices shown are ex-showroom prices announced by JSW Motors; the on-road price includes registration, insurance and other charges and varies by variant and city. Some features are variant-specific or sold as accessories. Images are for illustration. Please confirm details with our showroom before you buy.</p>
-
-  <h2>4. Intellectual property</h2>
-  <p>The JSW Motors name and logo belong to JSW Motors and the JSW Group. The Gautam Modi Group name and logo belong to Gautam Modi Group. Website content, including text, images and video, is protected by intellectual property laws. You may not copy, reproduce, distribute or use it for commercial purposes without written permission.</p>
-
-  <h2>5. Acceptable use</h2>
-  <p>You agree not to misuse this website. This includes trying to gain unauthorised access, introducing harmful code, sending false or abusive submissions, or using the website in a way that breaks any law.</p>
-
-  <h2>6. Accuracy and availability</h2>
-  <p>We try to keep the information on this website accurate and the website available, but we do not promise that it will always be complete, current or free from interruption or error.</p>
-
-  <h2>7. Limitation of liability</h2>
-  <p>To the extent the law allows, we are not liable for any loss or damage arising from your use of, or inability to use, this website, or from relying on its content. Nothing in these terms limits any liability that cannot be limited by law.</p>
-
-  <h2>8. Links to other sites</h2>
-  <p>This website links to our social media pages. We do not control those sites and are not responsible for their content or practices.</p>
-
-  <h2>9. Privacy</h2>
-  <p>How we handle your personal information is explained in our <a class="l" href="/privacy-policy">Privacy Policy</a>.</p>
-
-  <h2>10. Changes to these terms</h2>
-  <p>We may update these terms from time to time. The date at the top shows when they were last changed. Continuing to use the website after a change means you accept the updated terms.</p>
-
-  <h2>11. Governing law</h2>
-  <p>These terms are governed by the laws of India. Courts in Thane, Maharashtra will have jurisdiction over any dispute, subject to applicable law.</p>
-
-  <h2>12. Contact us</h2>
-  <p>Gautam Modi Group<br>
-  Phone: <a class="l" href="tel:+917567006665">+91 75670 06665</a></p>
-</main>
-
-<footer>
-  <a href="/"><img src="assets/jsw-motors-logo.png" alt="JSW Motors" width="2000" height="294"></a>
-  <span>© 2026 JSW Motors · Brought closer to you by Gautam Modi Group · Owned by Modi Agencies Private Limited</span>
-</footer>
-</body>
-</html>

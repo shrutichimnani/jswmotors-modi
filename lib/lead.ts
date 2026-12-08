@@ -1,27 +1,37 @@
-// Shared by server.js (local) and netlify/functions/submit.mjs (production).
+// Server-only lead handling, used by app/api/submit/route.ts.
 // Verifies the Cloudflare Turnstile token, then forwards the lead to Google Sheets and n8n.
-const SOURCES = new Set(['home-page', 'combat-page', 'contact-us-page']);
-const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+import 'server-only';
 
-async function verifyTurnstile(token, ip, secret) {
+const SOURCES = new Set(['home-page', 'combat-page', 'contact-us-page']);
+const clean = (v: unknown, max: number) =>
+  String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+
+export type LeadResult = { status: number; body: { ok: boolean; error?: string } };
+
+type LeadEnv = {
+  TURNSTILE_SECRET_KEY?: string;
+  SHEETS_URL?: string;
+  N8N_WEBHOOK_URL?: string;
+};
+
+async function verifyTurnstile(token: string, ip: string, secret: string) {
   const form = new URLSearchParams({ secret, response: token });
   if (ip) form.set('remoteip', ip);
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST', body: form, signal: AbortSignal.timeout(10000),
   });
-  const data = await r.json();
+  const data = (await r.json()) as { success?: boolean; 'error-codes'?: string[] };
   if (!data.success) console.warn('Turnstile rejected:', (data['error-codes'] || []).join(', '));
   return data.success === true;
 }
 
-// Returns { status, body } so both runtimes can send it however they like.
-async function handleLead(input, ip, env) {
+export async function handleLead(input: unknown, ip: string, env: LeadEnv = process.env as LeadEnv): Promise<LeadResult> {
   const secret = env.TURNSTILE_SECRET_KEY;
   if (!secret || !env.SHEETS_URL || !env.N8N_WEBHOOK_URL) {
     console.error('Form endpoint is not configured: set TURNSTILE_SECRET_KEY, SHEETS_URL and N8N_WEBHOOK_URL.');
     return { status: 500, body: { ok: false, error: 'Something went wrong, please try again.' } };
   }
-  const body = input && typeof input === 'object' ? input : {};
+  const body = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const token = clean(body.token, 2048);
   if (!token) return { status: 400, body: { ok: false, error: 'Please complete the security check.' } };
 
@@ -38,22 +48,20 @@ async function handleLead(input, ip, env) {
       return { status: 403, body: { ok: false, error: 'Security check failed, please try again.' } };
     }
   } catch (err) {
-    console.error('Turnstile verification error:', err.message);
+    console.error('Turnstile verification error:', (err as Error).message);
     return { status: 502, body: { ok: false, error: 'Something went wrong, please try again.' } };
   }
 
   const payload = JSON.stringify({ fullName, mobileNumber, city, formSource });
-  const post = url => fetch(url, {
+  const post = (url: string) => fetch(url, {
     method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(15000),
   });
   try {
     const responses = await Promise.all([post(env.SHEETS_URL), post(env.N8N_WEBHOOK_URL)]);
     if (responses.some(r => !r.ok)) throw new Error('Upstream returned ' + responses.map(r => r.status).join('/'));
   } catch (err) {
-    console.error('Lead forwarding failed:', err.message);
+    console.error('Lead forwarding failed:', (err as Error).message);
     return { status: 502, body: { ok: false, error: 'Something went wrong, please try again.' } };
   }
   return { status: 200, body: { ok: true } };
 }
-
-module.exports = { handleLead };
