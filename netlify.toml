@@ -1,7 +1,11 @@
-# Next.js on Netlify: the Next.js runtime is detected and installed automatically.
+# Next.js on Netlify. The adapter is declared explicitly: automatic detection did not
+# run for this site, which left the raw .next folder deployed as static files (404 on /).
 [build]
   command = "npm run build"
   publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
 
 [[headers]]
   for = "/*"
