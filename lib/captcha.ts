@@ -1,9 +1,10 @@
-// Cloudflare Turnstile for the lead forms (client side; was public/assets/captcha.js).
-// Renders into the given box in "interaction-only" mode: invisible for most people,
-// a small check appears only when Cloudflare needs one.
+// Cloudflare Turnstile for the lead forms (client side).
+// The widget is rendered up front but stays hidden and idle ("execute" mode). It only runs,
+// and only becomes visible, when the form calls token() after Register Interest is clicked.
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  execute: (id: string) => void;
   reset: (id: string) => void;
   remove: (id: string) => void;
 };
@@ -11,14 +12,22 @@ declare global {
   interface Window { turnstile?: Turnstile; __tsLoad?: () => void }
 }
 
-export type Captcha = { token: () => Promise<string>; reset: () => void; destroy: () => void };
+export type Captcha = {
+  /** Runs the check and resolves with a fresh token. */
+  token: () => Promise<string>;
+  /** Stops a check in progress (the visitor closed the overlay). */
+  cancel: () => void;
+  /** Tokens are single use: call after every submit attempt. */
+  reset: () => void;
+  destroy: () => void;
+};
 
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsLoad';
 let scriptReady: Promise<void> | null = null;
 function loadScript() {
   if (!scriptReady) {
     scriptReady = new Promise(resolve => {
-      // Not just `window.turnstile`: the form's <div id="turnstile"> also shows up under that name.
+      // Not just `window.turnstile`: an element with id="turnstile" would also show up under that name.
       if (typeof window.turnstile?.render === 'function') return resolve();
       window.__tsLoad = () => resolve();
       const s = document.createElement('script');
@@ -30,46 +39,59 @@ function loadScript() {
 }
 
 export function createCaptcha(box: HTMLElement): Captcha {
-  let id: string | null = null, token = '', failed: Error | null = null, destroyed = false;
-  let waiters: { res: (t: string) => void; rej: (e: Error) => void }[] = [];
-  const settle = (t: string | null, err?: Error) =>
-    waiters.splice(0).forEach(w => (err ? w.rej(err) : w.res(t as string)));
+  let destroyed = false;
+  let pending: { res: (t: string) => void; rej: (e: Error) => void; timer: ReturnType<typeof setTimeout> } | null = null;
+  let stale = false; // the widget has run (or failed) and must be reset before it can run again
 
-  fetch('/api/config').then(r => r.json()).then(async ({ turnstileSiteKey }: { turnstileSiteKey?: string }) => {
-    if (!turnstileSiteKey) throw new Error('Turnstile site key is not set');
-    box.dataset.sitekey = turnstileSiteKey;
-    await loadScript();
-    if (destroyed) return;
-    id = window.turnstile!.render(box, {
-      sitekey: turnstileSiteKey,
-      appearance: 'interaction-only',
-      theme: 'light',
-      callback: (t: string) => { token = t; failed = null; settle(t); },
-      'expired-callback': () => { token = ''; },
-      'error-callback': () => { token = ''; failed = new Error('captcha-error'); settle(null, failed); return true; },
+  const settle = (t: string | null, err?: Error) => {
+    const p = pending; pending = null;
+    if (!p) return;
+    clearTimeout(p.timer);
+    if (err) p.rej(err); else p.res(t as string);
+  };
+
+  const ready: Promise<string> = fetch('/api/config')
+    .then(r => r.json())
+    .then(async ({ turnstileSiteKey }: { turnstileSiteKey?: string }) => {
+      if (!turnstileSiteKey) throw new Error('Turnstile site key is not set');
+      await loadScript();
+      if (destroyed) throw new Error('captcha-destroyed');
+      return window.turnstile!.render(box, {
+        sitekey: turnstileSiteKey,
+        appearance: 'execute',
+        execution: 'execute',
+        theme: 'light',
+        callback: (t: string) => settle(t),
+        'expired-callback': () => { stale = true; },
+        'error-callback': () => { stale = true; settle(null, new Error('captcha-error')); return true; },
+      });
     });
-  }).catch((err: Error) => { failed = err; console.error(err); settle(null, err); });
+  ready.catch((err: Error) => { if (!destroyed) console.error(err); });
 
   return {
-    // Resolves with a fresh token, waiting (up to 2 min) if the check is still running or needs the visitor.
-    token() {
-      if (token) return Promise.resolve(token);
-      if (failed && id !== null) { failed = null; window.turnstile!.reset(id); }
-      else if (failed) return Promise.reject(failed);
+    async token() {
+      settle(null, new Error('captcha-superseded'));
+      const id = await ready;
       return new Promise<string>((res, rej) => {
-        const w = { res, rej };
-        waiters.push(w);
-        setTimeout(() => {
-          const i = waiters.indexOf(w);
-          if (i > -1) { waiters.splice(i, 1); rej(new Error('captcha-timeout')); }
-        }, 120000);
+        // Give up after 2 minutes so the form never hangs.
+        const timer = setTimeout(() => settle(null, new Error('captcha-timeout')), 120000);
+        pending = { res, rej, timer };
+        if (stale) window.turnstile!.reset(id);
+        stale = true;
+        window.turnstile!.execute(id);
       });
     },
-    // Tokens are single use: call after every submit attempt.
-    reset() { token = ''; if (id !== null) window.turnstile!.reset(id); },
+    cancel() {
+      settle(null, new Error('captcha-cancelled'));
+      ready.then(id => { window.turnstile!.reset(id); stale = false; }, () => {});
+    },
+    reset() {
+      ready.then(id => { window.turnstile!.reset(id); stale = false; }, () => {});
+    },
     destroy() {
-      destroyed = true; waiters = [];
-      if (id !== null) { try { window.turnstile!.remove(id); } catch {} id = null; }
+      destroyed = true;
+      settle(null, new Error('captcha-destroyed'));
+      ready.then(id => { try { window.turnstile!.remove(id); } catch {} }, () => {});
     },
   };
 }
