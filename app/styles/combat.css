@@ -667,3 +667,74 @@ html{scroll-padding-top:48px}
   .modes div{grid-template-columns:1fr;gap:6px}
   .paint{aspect-ratio:4/3}
 }
+
+/* ---------- opening: a small window onto the centre of the hero, which opens to full screen ----------
+   The page itself never moves. A page-coloured frame with a rounded hole (<i>) scales up until it is off screen;
+   only transform and opacity animate, so it stays smooth while the page is still loading.
+   Skipped for links like /#register and for reduced motion.
+   Timing: --hold is how long the small window waits, --open how long it takes to open. */
+:root{--hold:.5s;--open:.9s}
+.intro{display:none}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(:has(:target)) .intro{--y:50svh;--to:5.6;position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;display:block;
+    color:#3f3f45;font-size:clamp(13px,1.3vw,22px);letter-spacing:.02em;text-transform:uppercase;animation:intro-end 0s linear calc(var(--hold) + var(--open)) forwards}
+  .intro i{position:absolute;left:50%;top:var(--y);width:20vw;height:20svh;margin:-10svh 0 0 -10vw;border-radius:16px;box-shadow:0 0 0 100vmax var(--bg);
+    animation:intro-open var(--open) cubic-bezier(.65,0,.35,1) var(--hold) both}
+  .intro span{position:absolute;top:var(--y);left:var(--pad);transform:translateY(-50%);white-space:nowrap;opacity:0;animation:intro-line calc(var(--hold) + var(--open)*.35) ease both}
+  .intro span+span{left:auto;right:var(--pad)}
+  :root:not(:has(:target)) #hero .in{animation:intro-copy .5s var(--ease) calc(var(--hold) + var(--open)*.75) backwards}
+  :root:not(:has(:target)) :is(#top,.dock,.wa,.secnav){animation:intro-fade .4s ease calc(var(--hold) + var(--open)*.8) backwards}
+  :root:not(:has(:target)) .cookie{animation:cookie-in .3s var(--ease) calc(var(--hold) + var(--open) + .3s) backwards}
+}
+@keyframes intro-open{from{transform:none}to{transform:scale(var(--to))}}
+@keyframes intro-end{to{visibility:hidden}}
+@keyframes intro-copy{from{opacity:0;transform:translateY(16px)}}
+@keyframes intro-fade{from{opacity:0}}
+@keyframes intro-line{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0}}
+/* phones: the photo is the top half of the page, so the window sits over it, with a line above and below */
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  :root:not(:has(:target)) .intro{--y:36svh;--to:7;font-size:14px}
+  .intro i{width:52vw;margin-left:-26vw}
+  .intro span,.intro span+span{left:0;right:0;text-align:center;top:calc(var(--y) - 10svh - 30px)}
+  .intro span+span{top:calc(var(--y) + 10svh + 30px)}
+}
+
+/* ---------- section menu on the right edge (components/SectionNav.tsx) ----------
+   --mid keeps the pill clear of the contact panel, which sits lower on this page, above the WhatsApp button. */
+.secnav{--mid:min(50svh,100svh - 350px);--ink2:var(--white);--soft:var(--g30);--rail:#00000033;--glass:#f7f6f3a6;--edge:#0000001a;--veil:var(--bg);position:fixed;inset:0 0 auto auto;z-index:42;width:0;height:0}
+:root[data-theme=dark] .secnav,.secnav[data-dark]{--ink2:#fff;--soft:#ffffffa6;--rail:#ffffff4d;--glass:#14141873;--edge:#ffffff2e;--veil:#0b0d0e}
+.secnav-pill{position:fixed;right:calc(18px + env(safe-area-inset-right));top:var(--mid);width:24px;height:112px;margin-top:-56px;padding:0;border:1px solid var(--edge);border-radius:12px;background:var(--glass);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;transition:opacity .2s var(--ease),background .3s ease,border-color .3s ease}
+.secnav-pill::before{content:"";position:absolute;inset:-8px -10px}
+.secnav-pill .line{position:absolute;left:50%;top:16px;bottom:16px;width:2px;margin-left:-1px;border-radius:2px;background:var(--rail)}
+.secnav-pill i{position:absolute;inset:0}
+.secnav-pill i::before{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ink2);box-shadow:0 0 0 3px var(--edge);transition:background .3s ease}
+.secnav-pill:focus-visible{outline:2px solid var(--ink2);outline-offset:3px}
+.secnav[data-open] .secnav-pill{opacity:0}
+.secnav-list{--row:min(38px,(100svh - 200px)/var(--n));position:fixed;right:0;top:50svh;margin:0;padding:12px calc(26px + env(safe-area-inset-right)) 12px 24px;list-style:none;transform:translateY(-50%);visibility:hidden;pointer-events:none;transition:visibility 0s .18s}
+/* soft backing so the names stay readable over photos and text */
+.secnav-list::before{content:"";position:absolute;inset:-90px 0 -90px -130px;z-index:-1;background:var(--veil);opacity:0;pointer-events:none;transition:opacity .18s ease;
+  -webkit-mask-image:radial-gradient(100% 50% at 100% 50%,#000000f0 55%,#0009 75%,transparent);mask-image:radial-gradient(100% 50% at 100% 50%,#000000f0 55%,#0009 75%,transparent)}
+.secnav-list li{display:flex;justify-content:flex-end;margin:0;opacity:0;transform:translateX(12px);transition:opacity .15s ease,transform .15s ease}
+.secnav-list a{display:flex;align-items:center;gap:14px;height:var(--row);color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .15s ease}
+.secnav-list a::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .2s var(--ease)}
+.secnav-list a[aria-current]{color:var(--ink2)}
+.secnav-list a[aria-current]::after{transform:scale(1.7)}
+.secnav-list a:focus-visible{outline:2px solid var(--ink2);outline-offset:4px;border-radius:2px}
+.secnav-list a:active{color:var(--ink2)}
+@media(hover:hover) and (pointer:fine){.secnav-list a:hover{color:var(--ink2)}}
+.secnav[data-open] .secnav-list{visibility:visible;pointer-events:auto;transition-delay:0s}
+.secnav[data-open] .secnav-list::before{opacity:1;transition-duration:.25s}
+.secnav[data-open] .secnav-list li{opacity:1;transform:none;transition:opacity .25s ease calc(var(--i)*12ms),transform .25s cubic-bezier(0.23,1,0.32,1) calc(var(--i)*12ms)}
+.menu-open .secnav{visibility:hidden}
+/* contact panel: lower on this page, and out of the way while the list is open */
+:root:has(.secnav) .dock{top:auto;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(var(--w));transition:transform .22s cubic-bezier(0.23,1,0.32,1),opacity .15s ease,visibility 0s}
+:root:has(.secnav) .dock[data-open]{transform:none;transition-duration:.35s,.15s,0s;transition-timing-function:cubic-bezier(0.32,0.72,0,1),ease,linear}
+:root:has(.secnav[data-open]) .dock{opacity:0;visibility:hidden;transition-delay:0s,0s,.15s}
+/* phones: slimmer, so it stays in the page margin */
+@media(max-width:560px){.secnav-pill{right:2px;width:18px;border-radius:9px}.secnav-list{padding-right:16px}
+  /* the page is too narrow to share: a near-solid backing, and a tap on it closes the list */
+  .secnav-list::before{inset:-100svh 0 -100svh -100vw;-webkit-mask-image:none;mask-image:none}
+  .secnav[data-open] .secnav-list::before{opacity:.95;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.secnav-list li{transform:none!important;transition-delay:0s!important}}
+@media print{.secnav{display:none}}

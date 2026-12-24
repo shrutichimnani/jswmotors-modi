@@ -1,0 +1,64 @@
+/* Contact shortcuts shared by every page: WhatsApp button, side panel, footer numbers; and the cookie banner. */
+.wa{position:fixed;right:calc(clamp(16px,2vw,28px) + env(safe-area-inset-right));bottom:calc(clamp(16px,2vw,28px) + env(safe-area-inset-bottom));z-index:40;
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 2px 4px #0000001f,0 6px 16px #0000002e;
+  transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background .2s ease}
+.wa svg{width:30px;height:30px;fill:currentColor}
+.wa:focus-visible{outline:2px solid #111;outline-offset:3px}
+.wa:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.wa:hover{background:#1fbd5a}}
+
+@media(max-width:560px){
+  .wa{width:52px;height:52px}
+  /* keep the last footer lines clear of the WhatsApp button */
+  :root body footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+
+/* side panel: slides out from the right edge, the tab stays in view */
+.dock{--w:56px;position:fixed;right:0;top:50%;z-index:41;display:flex;align-items:center;transform:translate(var(--w),-50%);transition:transform .22s cubic-bezier(0.23,1,0.32,1)}
+.dock[data-open]{transform:translate(0,-50%);transition-duration:.35s;transition-timing-function:cubic-bezier(0.32,0.72,0,1)}
+.dock-tab{position:relative;width:20px;height:48px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:6px 0 0 6px;background:#a8232b;color:#fff;cursor:pointer;transition:background .2s ease}
+.dock-tab::before{content:"";position:absolute;inset:0 0 0 -14px}
+.dock-tab svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s cubic-bezier(0.23,1,0.32,1)}
+.dock[data-open] .dock-tab svg{transform:rotate(180deg)}
+.dock-items{width:var(--w);flex:none;padding:0;border-radius:6px 0 0 6px;background:#a8232b;overflow:hidden}
+.dock-items a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;color:#fff;font-size:9.5px;font-weight:600;line-height:1.15;letter-spacing:0;text-align:center;text-decoration:none;transition:background .2s ease}
+.dock-items a+a{border-top:1px solid #ffffff2e}
+.dock-items svg{width:18px;height:18px;fill:currentColor}
+.dock :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.dock-tab:active,.dock-items a:active{background:#8a1a21}
+@media(hover:hover) and (pointer:fine){.dock-tab:hover,.dock-items a:hover{background:#8f1d24}}
+@media(prefers-reduced-motion:reduce){.dock,.dock-tab svg{transition:none!important}}
+
+/* footer: which number is which */
+.foot-nums{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;font-size:14px;letter-spacing:.01em;text-transform:none}
+.foot-nums a{color:var(--white);text-decoration:none;white-space:nowrap}
+.foot-nums span{margin-right:6px;color:var(--g30)}
+@media(hover:hover) and (pointer:fine){.foot-nums a:hover{text-decoration:underline;text-underline-offset:3px}}
+
+/* cookie banner: bottom left, above the WhatsApp button on phones */
+.cookie{position:fixed;left:calc(clamp(16px,2vw,28px) + env(safe-area-inset-left));bottom:calc(clamp(16px,2vw,28px) + env(safe-area-inset-bottom));z-index:44;
+  width:min(420px,calc(100vw - 32px));padding:20px;border-radius:6px;background:#fff;color:#1a1a1a;box-shadow:0 2px 4px #00000014,0 12px 32px #0000002e;
+  animation:cookie-in .3s cubic-bezier(0.23,1,0.32,1)}
+.cookie p{margin:0;font-size:14px;line-height:1.55;color:#1a1a1a;max-width:none}
+.cookie p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cookie-btns{display:flex;gap:10px;margin-top:16px}
+.cookie button{flex:1;height:44px;border:1px solid #1a1a1a;border-radius:999px;background:#fff;color:#1a1a1a;font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.cookie button:active{transform:scale(.97)}
+.cookie :is(a,button):focus-visible{outline:2px solid #a8232b;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.cookie button:hover{background:#1a1a1a;color:#fff}}
+@media(max-width:560px){.cookie{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@keyframes cookie-in{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.cookie{animation-name:cookie-fade}}
+@keyframes cookie-fade{from{opacity:0}}
+/* legal pages: keep the last footer link clear of the WhatsApp button */
+@media(min-width:561px){:root body>footer{padding-right:max(var(--pad),108px)}}
+
+/* ---------- test drive form: showroom dropdown, matched to the text fields ---------- */
+.f select{appearance:none;width:100%;height:54px;padding:20px 44px 4px 16px;border:1px solid #00000026;border-radius:4px;background:#f7f6f3;color:var(--white);font:inherit;font-size:14px;outline:none;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
+.f select:focus{border-color:#00000066;box-shadow:0 0 0 3px #0000000d}
+.f select option{background:#fff;color:#1a1a1a}
+.f select:valid+label{top:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g10)}
+:root .f.err :is(input,select){border-color:#e5654f}
+.f select~svg{position:absolute;right:16px;top:19px;width:16px;height:16px;fill:none;stroke:var(--g50);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:560px){.f select{font-size:16px;height:56px}}

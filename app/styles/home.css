@@ -124,7 +124,7 @@ p.lead{text-shadow:0 1px 16px #000,0 0 4px #000c;font-size:clamp(15px,1.25vw,19p
 .pillars li+li::before{content:"";position:absolute;left:0;top:50%;height:11px;width:1px;background:var(--accent);transform:translateY(-50%)}
 .facts{display:grid;gap:0;border-top:1px solid #ffffff1f}
 .facts div{display:grid;grid-template-columns:minmax(110px,.6fr) 1fr;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid #ffffff14}
-.facts b{font-weight:300;font-size:clamp(28px,3vw,46px);letter-spacing:.02em;font-stretch:125%;font-variation-settings:"wdth" 125;line-height:1}
+.facts b{white-space:nowrap;font-weight:300;font-size:clamp(24px,2vw,32px);letter-spacing:.02em;font-stretch:125%;font-variation-settings:"wdth" 125;line-height:1}
 .facts b sup{font-size:.45em;vertical-align:top;margin-left:2px}
 .facts span{font-size:14px;color:var(--g10);line-height:1.6}
 
@@ -483,7 +483,7 @@ html{scroll-padding-top:48px}
 @media(hover:hover) and (pointer:fine){:is(.place,.loc):hover{translate:0 -3px;box-shadow:0 2px 4px #00000014,0 8px 18px #00000014!important}}
 
 /* ---------- JSW Combat teaser ---------- */
-.cb-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,5vw,88px);align-items:center;margin-top:clamp(28px,5vh,48px)}
+.cb-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,5vw,88px);align-items:start;margin-top:clamp(28px,5vh,48px)}
 .cb-shot{display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#dcdbd6}
 .cb-shot img{width:100%;height:100%;object-fit:cover;object-position:62% 60%;transition:transform .8s var(--ease)}
 @media(hover:hover) and (pointer:fine){.cb-shot:hover img{transform:scale(1.025)}}
@@ -501,4 +501,6 @@ html{scroll-padding-top:48px}
 @media(hover:hover) and (pointer:fine){.btn.ghost:hover{border-color:var(--white)}}
 .btn svg{width:22px;height:9px;stroke:currentColor;fill:none}
 @media(max-width:900px){.cb-grid{grid-template-columns:1fr}}
+/* photo top lines up with the top of the letters, not the line box */
+@media(min-width:901px){.cb-grid .lead{margin-top:-.42em}}
 @media(max-width:560px){.btn{flex:1 1 100%;justify-content:center}}

@@ -1,0 +1,70 @@
+/* Light/dark switch (components/ThemeToggle.tsx) and the dark colours. Light stays the default; see lib/theme.ts. */
+.head-acts{display:flex;align-items:center;gap:12px}
+.theme-btn{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #0000002e;border-radius:50%;background:transparent;color:var(--white);cursor:pointer;position:relative;
+  transition:border-color .2s ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.theme-btn::before{content:"";position:absolute;inset:-3px}
+.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun,:root[data-theme=dark] .theme-btn .moon{display:none}
+:root[data-theme=dark] .theme-btn .sun{display:block}
+.theme-btn:active{transform:scale(.97)}
+.theme-btn:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+:root[data-theme=dark] .theme-btn,body:not(.menu-open) header.on-dark .theme-btn{border-color:#ffffff38}
+@media(hover:hover) and (pointer:fine){.theme-btn:hover{border-color:currentColor!important}}
+@media(max-width:560px){
+  .theme-btn{width:34px;height:34px}
+  .head-acts{gap:8px}
+  header .btn-pill .long{display:none}
+}
+@media(max-width:374px){header .brand img,header>a:first-child img{height:17px!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+
+/* ---------- dark ---------- */
+:root[data-theme=dark]{--bg:#0b0d0e;--ink:#0a0a0a;--white:#f4f3f0;--g10:#dcdbd7;--g30:#b3b2ae;--g50:#8f8e8a;--g70:#4d4d4d;--g90:#191919;--hl:#a6a6a6;
+  --accent:#e05059;--card:#15181a;--line:#ffffff24;--line2:#ffffff17;color-scheme:dark}
+:root[data-theme=dark] .grain{opacity:.06}
+/* white text needs the deeper red behind it */
+:root[data-theme=dark] :is(.btn.solid,.submit,.mnav .reg){background:#a8232b}
+@media(hover:hover) and (pointer:fine){:root[data-theme=dark] .btn-pill:hover{background:#a8232b;border-color:#a8232b;color:#fff}}
+/* header, menu, footer */
+:root[data-theme=dark] header.scrolled,:root[data-theme=dark] header:not(#top){background:linear-gradient(#0b0d0eeb,#0b0d0eb3 70%,transparent)}
+:root[data-theme=dark] footer{border-top-color:var(--line2);background:#0b0d0ecc}
+:root[data-theme=dark] :is(header,footer,.gmg-head,.lock,.side .logo) img{filter:none}
+:root[data-theme=dark] .menu-btn{border-color:#ffffff38;background:#15181a66}
+:root[data-theme=dark] .menu-btn i{background:#fff}
+:root[data-theme=dark] .mnav{background:rgba(11,13,14,.97)!important}
+:root[data-theme=dark] .mnav a.l{border-color:var(--line2)}
+:root[data-theme=dark] .mani p .w:not(.on){color:#ffffff33}
+:root[data-theme=dark] .scroll-cue{animation-name:scrollfade}
+/* rules and borders */
+:root[data-theme=dark] :is(.facts,.qa,.stats,.side ul,.phone,.cb-nums,.nums,.modes,.feats,.cells,.book-side .stop:first-of-type){border-top-color:var(--line)}
+:root[data-theme=dark] :is(.facts div,.qa details,.side li,.cb-nums div,.modes div,.feats li,.vt th,.vt td,.book-side .stop){border-bottom-color:var(--line2)}
+:root[data-theme=dark] :is(.nums,.cells div,.vt thead th){border-bottom-color:var(--line)}
+:root[data-theme=dark] :is(.stat+.stat,.nums div,.cells div){border-left-color:var(--line)}
+:root[data-theme=dark] .nums div{border-top-color:var(--line)}
+:root[data-theme=dark] .loc address{border-top-color:var(--line2)}
+:root[data-theme=dark] .c-div{background:linear-gradient(transparent,var(--line) 20%,var(--line) 80%,transparent)}
+:root[data-theme=dark] .loc-head i{background:linear-gradient(90deg,var(--accent),var(--line2) 30%,transparent)}
+:root[data-theme=dark] .btn.ghost{border-color:#ffffff47}
+/* cards and pictures */
+:root[data-theme=dark] :is(.place,.loc,#c-form .box,.side:not(#faq .side),.card){border-color:var(--line2);background:var(--card)!important;box-shadow:none}
+:root[data-theme=dark] .card::after{border-color:#ffffff0d;box-shadow:0 0 0 40px #ffffff05,0 0 0 80px #ffffff03}
+:root[data-theme=dark] :is(.place,.loc):hover{border-color:#ffffff47!important}
+:root[data-theme=dark] .loc .ic{border-color:var(--line)!important;background:#ffffff08!important}
+:root[data-theme=dark] :is(.person .ph,.cb-shot,.pic,.paint,.wide-pic){background:#1c1f21;border-color:var(--line2)}
+:root[data-theme=dark] .charge li{border-color:var(--line2);background:var(--card)}
+:root[data-theme=dark] .sw i{box-shadow:inset 0 0 0 1px #ffffff40}
+:root[data-theme=dark] .seg{border-color:var(--line)}
+:root[data-theme=dark] .seg button[aria-pressed="true"]{color:#111}
+:root[data-theme=dark] .intro{color:#c9c8c4}
+/* forms */
+:root[data-theme=dark] .f :is(input,select){background-color:#101314;border-color:#ffffff30}
+:root[data-theme=dark] .f :is(input,select):focus{background-color:#101314;border-color:#ffffff80!important;box-shadow:0 0 0 3px #ffffff14!important}
+:root[data-theme=dark] .f select option{background:#15181a;color:#f4f3f0}
+:root[data-theme=dark] .f.err :is(input,select){border-color:#f0806f}
+:root[data-theme=dark] :is(.f small,.consent.err,.formerr){color:#f59a8c}
+/* cookie banner and focus ring */
+:root[data-theme=dark] .cookie{background:#1a1d1f;color:#f4f3f0;box-shadow:0 0 0 1px var(--line2),0 12px 32px #00000080}
+:root[data-theme=dark] .cookie p{color:inherit}
+:root[data-theme=dark] .cookie button{border-color:#f4f3f0;background:transparent;color:#f4f3f0}
+@media(hover:hover) and (pointer:fine){:root[data-theme=dark] .cookie button:hover{background:#f4f3f0;color:#111}}
+:root[data-theme=dark] .wa:focus-visible{outline-color:#fff}

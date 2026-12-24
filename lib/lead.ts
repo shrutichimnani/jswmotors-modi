@@ -1,6 +1,7 @@
 // Server-only lead handling, used by app/api/submit/route.ts.
 // Verifies the Cloudflare Turnstile token, then forwards the lead to Google Sheets and n8n.
 import 'server-only';
+import { SHOWROOMS } from './locations';
 
 const SOURCES = new Set(['home-page', 'combat-page', 'contact-us-page']);
 const clean = (v: unknown, max: number) =>
@@ -36,9 +37,15 @@ export async function handleLead(input: unknown, ip: string, env: LeadEnv = proc
   if (!token) return { status: 400, body: { ok: false, error: 'Please complete the security check.' } };
 
   const fullName = clean(body.fullName, 100);
-  const city = clean(body.city, 80);
+  const showroom = clean(body.showroom, 40);
+  const email = clean(body.email, 120);
+  // Test drive forms ask for a showroom instead of a city; it also fills the sheet's existing City column.
+  const city = showroom || clean(body.city, 80);
   const mobileNumber = clean(body.mobileNumber, 20).replace(/\D/g, '').slice(-10);
   const formSource = clean(body.formSource, 40);
+  if ((showroom && !SHOWROOMS.some(s => s.value === showroom)) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    return { status: 422, body: { ok: false, error: 'Please check your details and try again.' } };
+  }
   if (fullName.length < 2 || city.length < 2 || !/^\d{10}$/.test(mobileNumber) || !SOURCES.has(formSource)) {
     return { status: 422, body: { ok: false, error: 'Please check your details and try again.' } };
   }
@@ -52,7 +59,7 @@ export async function handleLead(input: unknown, ip: string, env: LeadEnv = proc
     return { status: 502, body: { ok: false, error: 'Something went wrong, please try again.' } };
   }
 
-  const payload = JSON.stringify({ fullName, mobileNumber, city, formSource });
+  const payload = JSON.stringify({ fullName, mobileNumber, city, formSource, email, ...(showroom && { showroom }) });
   const post = (url: string) => fetch(url, {
     method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(15000),
   });

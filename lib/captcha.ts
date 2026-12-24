@@ -1,6 +1,6 @@
 // Cloudflare Turnstile for the lead forms (client side).
 // The widget is rendered up front but stays hidden and idle ("execute" mode). It only runs,
-// and only becomes visible, when the form calls token() after Register Interest is clicked.
+// and only becomes visible, when the form calls token() after the form is submitted.
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -60,7 +60,7 @@ export function createCaptcha(box: HTMLElement): Captcha {
         sitekey: turnstileSiteKey,
         appearance: 'execute',
         execution: 'execute',
-        theme: 'light',
+        theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
         callback: (t: string) => settle(t),
         'expired-callback': () => { stale = true; },
         'error-callback': () => { stale = true; settle(null, new Error('captcha-error')); return true; },

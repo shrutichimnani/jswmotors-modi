@@ -23,7 +23,9 @@ const nextConfig: NextConfig = {
     // Old static-site URLs.
     return [
       { source: '/index.html', destination: '/', statusCode: 301 },
-      { source: '/combat.html', destination: '/combat', statusCode: 301 },
+      { source: '/combat.html', destination: '/', statusCode: 307 },
+      // Combat is the landing page. Temporary, so browsers don't remember it if the landing page changes.
+      { source: '/combat', destination: '/', statusCode: 307 },
       { source: '/about-us.html', destination: '/about-us', statusCode: 301 },
       { source: '/contact-us.html', destination: '/contact-us', statusCode: 301 },
       { source: '/privacy-policy.html', destination: '/privacy-policy', statusCode: 301 },

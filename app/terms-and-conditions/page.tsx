@@ -11,15 +11,16 @@ export const viewport = legalViewport;
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms & Conditions" updated="4 December 2026">
-        <p>These Terms &amp; Conditions apply to your use of this website, which is operated by Gautam Modi Group (“<strong>we</strong>”, “<strong>us</strong>”) to share information about JSW Motors and to let you register your interest or send an enquiry. By using this website you agree to these terms. If you do not agree, please do not use it.</p>
+    <LegalPage title="Terms & Conditions" updated="24 December 2026">
+        <p>These Terms &amp; Conditions apply to your use of this website, which is operated by Gautam Modi Group (“<strong>we</strong>”, “<strong>us</strong>”) to share information about JSW Motors and to let you register your interest, book a test drive or send an enquiry. By using this website you agree to these terms. If you do not agree, please do not use it.</p>
 
         <h2>1. About this website</h2>
         <p>This website gives general information about JSW Motors and its vehicles, including the JSW Combat. JSW Motors is a brand of the JSW Group. Gautam Modi Group is an automobile dealership group bringing JSW Motors closer to customers. Nothing on this website is an offer to sell, a booking or a reservation.</p>
 
-        <h2>2. Registering your interest</h2>
+        <h2>2. Registering your interest and test drives</h2>
         <ul>
           <li>Registering your interest means you would like to hear from us about JSW Motors and its vehicles. It does not create any obligation to buy, and it does not book or reserve a vehicle.</li>
+          <li>A test drive booked on this website is a request. Our team will contact you to confirm the date and time, depending on availability.</li>
           <li>You must give accurate details and your own mobile number.</li>
           <li>By ticking the consent box you agree that we may contact you by phone, SMS, WhatsApp or email about JSW Motors launches, reservations and offers, as explained in our <a className="l" href="/privacy-policy">Privacy Policy</a>. You can withdraw this consent at any time.</li>
         </ul>

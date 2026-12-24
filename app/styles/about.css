@@ -210,7 +210,7 @@ p.lead{font-size:clamp(15px,1.25vw,19px);color:var(--g10);line-height:1.6;max-wi
 #close .c{text-align:center;max-width:900px;margin:0 auto}
 #close h2{font-size:clamp(28px,4.6vw,76px)}
 #close .rule{margin:30px auto}
-#close p{color:var(--g30);font-size:15px}
+#close p{color:var(--g30);font-size:15px;margin-top:18px}
 .cta-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:40px}
 .btn{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 30px;border-radius:4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:box-shadow .4s,background .3s,border-color .3s}
 .btn svg{width:30px;height:11px;stroke:currentColor;fill:none;transition:transform .4s var(--ease)}

@@ -6,13 +6,14 @@ import CloseSection from '@/components/SiteFooter';
 import LeadForm from '@/components/LeadForm';
 import LocationCard from '@/components/LocationCard';
 import PageMotion from '@/components/PageMotion';
+import { PhoneIcon } from '@/components/icons';
 import { ADDRESS, MAPS, PHONE } from '@/lib/locations';
 import { d } from '@/lib/reveal';
 import { mainViewport } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us | JSW Motors × Gautam Modi Group',
-  description: 'Contact JSW Motors Modi: call us, find our showrooms in Thane and Kalyan and our Thane workshop, or register your interest in the JSW Combat.',
+  description: 'Contact JSW Motors Modi: call us, find our showrooms in Thane and Kalyan and our Thane workshop, or book a test drive of the JSW Combat.',
 };
 export const viewport = mainViewport;
 
@@ -41,12 +42,12 @@ export default function ContactPage() {
             <div className="c-help">
               <h2 className="wide" data-r="" style={d(100)}>We’re here to help you.</h2>
               <p className="lead" data-r="" style={d(240)}>Have a question about the JSW Combat, or need assistance? Leave your details and our team will get in touch.</p>
-              <div className="phone" data-r="" style={d(320)}><small>Prefer to talk?</small><a href={PHONE.href}><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" /></svg>{PHONE.label}</a></div>
+              <div className="phone" data-r="" style={d(320)}><small>Prefer to talk?</small><a href={PHONE.href}><PhoneIcon />{PHONE.label}</a></div>
             </div>
             <div className="c-div" aria-hidden="true"></div>
-            <LeadForm source="contact-us-page" submitLabel="Submit" boxDelay={200}
+            <LeadForm source="contact-us-page" submitLabel="Book a Test Drive" boxDelay={200}
               success={{ title: 'Thank you.', text: 'We’ve received your details and our team will be in touch.' }}>
-              <h3 className="t wide">Leave your details.</h3>
+              <h3 className="t wide">Book a Test Drive.</h3>
             </LeadForm>
           </div>
         </section>
@@ -64,7 +65,7 @@ export default function ContactPage() {
         </section>
 
         <CloseSection>
-          <h2 className="wide" data-r="">The next chapter starts here.</h2>
+          <h2 className="wide" data-r="">The Combat is here.</h2>
           <p data-r="" style={d(250)}>JSW Motors, brought closer to you by Gautam Modi Group.</p>
         </CloseSection>
       </main>

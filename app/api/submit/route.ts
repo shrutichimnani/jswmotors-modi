@@ -1,4 +1,4 @@
-// POST /api/submit: the Register Interest forms send their details here.
+// POST /api/submit: the lead forms send their details here.
 import { handleLead } from '@/lib/lead';
 
 export const dynamic = 'force-dynamic';

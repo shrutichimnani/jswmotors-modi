@@ -113,7 +113,7 @@ export default function AboutPage() {
                 <p>Established in 2024, JSW Motors is the JSW Group’s new energy passenger vehicle company. Its first car, the JSW Combat plug-in hybrid SUV, launched in December 2026. Its vision: world-class, future-ready mobility for a more confident, self-reliant India.</p>
                 <ul>
                   <li>Established<b>2024</b></li>
-                  <li>Parent<b>$25B JSW Group</b></li>
+                  <li>Parent<b>$25 billion JSW Group</b></li>
                   <li>First car<b>JSW Combat plug-in hybrid SUV</b></li>
                   <li>Manufacturing<b>546-acre plant, Chhatrapati Sambhajinagar, 5 lakh cars a year</b></li>
                   <li>Group sectors<b>Steel, energy, cement, paints, sports, defence &amp; more</b></li>
@@ -177,11 +177,11 @@ export default function AboutPage() {
 
         {/* 8 · CLOSE + FOOTER */}
         <CloseSection className="scene">
-          <h2 className="wide" data-r="">The next chapter starts here.</h2>
-          <p data-r="" style={d(250)}>The JSW Combat is here. Come and meet it in Thane and Kalyan.</p>
+          <h2 className="wide" data-r="">The Combat is here.</h2>
+          <p data-r="" style={d(250)}>Come and meet it in Thane and Kalyan.</p>
           <div className="cta-row" data-r="" style={d(350)}>
-            <a className="btn solid" href="/#register">Register interest <ArrowLong /></a>
-            <a className="btn ghost" href="/combat">Explore the Combat</a>
+            <a className="btn solid" href="/#register">Book a test drive <ArrowLong /></a>
+            <a className="btn ghost" href="/">Explore the Combat</a>
           </div>
         </CloseSection>
       </main>
