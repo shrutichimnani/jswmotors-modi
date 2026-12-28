@@ -20,7 +20,7 @@ export const viewport = mainViewport;
 export default function ContactPage() {
   return (
     <>
-      <SiteHeader page="contact" registerHref="#c-form" startsOnDark />
+      <SiteHeader page="contact" startsOnDark />
 
       <main>
         {/* 1 · HERO */}
@@ -45,9 +45,8 @@ export default function ContactPage() {
               <div className="phone" data-r="" style={d(320)}><small>Prefer to talk?</small><a href={PHONE.href}><PhoneIcon />{PHONE.label}</a></div>
             </div>
             <div className="c-div" aria-hidden="true"></div>
-            <LeadForm source="contact-us-page" submitLabel="Book a Test Drive" boxDelay={200}
-              success={{ title: 'Thank you.', text: 'We’ve received your details and our team will be in touch.' }}>
-              <h3 className="t wide">Book a Test Drive.</h3>
+            <LeadForm source="contact-us-page" purposes={['contact']} boxDelay={200}>
+              <h3 className="t wide">How can we help?</h3>
             </LeadForm>
           </div>
         </section>

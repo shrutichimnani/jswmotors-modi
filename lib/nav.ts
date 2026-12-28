@@ -9,3 +9,7 @@ export const NAV: { page: PageName; href: string; label: string }[] = [
   { page: 'contact', href: '/contact-us', label: 'Contact Us' },
 ];
 export const LANDING = NAV[0];
+
+/** Props for a link that opens the test drive pop-up (components/TestDriveDialog.tsx).
+ *  The data-test-drive value is the form source saved with the lead, so it shows which button was used. */
+export const TEST_DRIVE = { href: '/#register', 'data-test-drive': 'nav-popup', 'aria-haspopup': 'dialog' } as const;

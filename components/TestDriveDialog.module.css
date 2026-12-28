@@ -1,0 +1,61 @@
+/* Test drive pop-up. It opens on every page, including those without form styles of their own, so the form is fully styled here. */
+.dialog{--face:#fbfaf7;--ink:#1a1a1a;--soft:#5f5d59;--field:#f7f6f3;--edge:#00000026;--error:#b3261e;
+  position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:20px;border:0;background:none;color:var(--ink);overflow:auto;overscroll-behavior:contain;
+  opacity:0;transition:opacity .15s ease,display .15s allow-discrete,overlay .15s allow-discrete}
+.dialog[open]{display:grid;opacity:1;transition-duration:.2s}
+.dialog::backdrop{background:#0a0a0a99;opacity:0;transition:opacity .15s ease,display .15s allow-discrete,overlay .15s allow-discrete}
+.dialog[open]::backdrop{opacity:1;transition-duration:.2s}
+:global([data-theme='dark']) .dialog{--face:#15181a;--ink:#f4f3f0;--soft:#b3b2ae;--field:#101314;--edge:#ffffff30;--error:#f59a8c}
+
+.sheet{position:relative;width:min(560px,100%);margin:auto;padding:28px;border-radius:10px;background:var(--face);box-shadow:0 2px 6px #0000001f,0 24px 64px #00000059;transform:scale(.97);transition:transform .15s ease}
+.dialog[open] .sheet{transform:none;transition:transform .24s cubic-bezier(.23,1,.32,1)}
+@starting-style{
+  .dialog[open],.dialog[open]::backdrop{opacity:0}
+  .dialog[open] .sheet{transform:scale(.97)}
+}
+.sheet h2{margin:0;padding-right:44px;color:var(--ink);font-size:clamp(17px,2.2vw,22px);font-weight:400;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;font-stretch:125%;outline:none}
+.close{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.close:active{transform:scale(.97)}
+.close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.close:focus-visible{outline:2px solid #a8232b;outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.close:hover{background:#8080801f}}
+
+/* the form */
+.sheet form{margin:22px 0 0}
+.sheet :global(.done) form{display:none}
+.sheet :global(.f){position:relative}
+.sheet :global(.f) input{width:100%;height:54px;padding:20px 16px 4px;border:1px solid var(--edge);border-radius:4px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.sheet :global(.f) button[data-picker]{background:var(--field)}
+.sheet :global(.f) input:focus{border-color:color-mix(in srgb,var(--ink) 40%,transparent);box-shadow:0 0 0 3px #8080801f}
+.sheet :global(.f)>label{position:absolute;left:16px;top:17px;color:var(--soft);font-size:14px;line-height:1.5;pointer-events:none;transition:top .2s cubic-bezier(.23,1,.32,1),font-size .2s cubic-bezier(.23,1,.32,1)}
+.sheet :global(.f) :is(input:focus,input:not(:placeholder-shown),:has(>[data-filled]))+label{top:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.sheet :global(.f) small{position:absolute;left:2px;top:57px;color:var(--error);font-size:11px;line-height:1.4;opacity:0;transition:opacity .2s ease}
+.sheet :global(.f.err) small{opacity:1}
+.sheet :global(.f.err) input{border-color:#e5654f}
+.sheet :global(.consent){grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--soft);font-size:11px;line-height:1.5;cursor:pointer}
+.sheet :global(.consent) input{appearance:none;flex:none;display:grid;place-items:center;width:16px;height:16px;margin:0;border:1px solid var(--soft);border-radius:2px;cursor:pointer}
+.sheet :global(.consent) input:checked{border-color:#a8232b;background:#a8232b}
+.sheet :global(.consent) input:checked::after{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.sheet :global(.consent) input:focus-visible{outline:2px solid #a8232b;outline-offset:2px}
+.sheet :global(.consent) a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sheet :global(.consent.err){color:var(--error)}
+.sheet :global(.submit){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;height:54px;margin:0;border:0;border-radius:4px;background:#a8232b;color:#fff;font:inherit;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.sheet :global(.submit) svg{width:30px;height:11px;fill:none;stroke:currentColor}
+.sheet :global(.formerr){grid-column:1/-1;margin:0;padding:12px 14px;border:1px solid #e5654f66;border-radius:4px;background:#e5654f14;color:var(--error);font-size:13px}
+.sheet :global(.formerr)[hidden]{display:none}
+.sheet :global(.ok){display:none;margin:0;padding:22px 0 0;border:0;background:none}
+.sheet :global(.done .ok){display:block}
+.sheet :global(.ok) h3{margin:0;color:var(--ink);font-size:18px;font-weight:500}
+.sheet :global(.ok) p{margin:8px 0 0;color:var(--soft);font-size:14px;line-height:1.6}
+
+@media (max-width:560px){
+  .dialog{padding:12px}
+  .sheet{padding:22px 18px 20px}
+  .close{top:12px;right:10px}
+  .sheet :global(.f) input{height:56px;font-size:16px}
+  .sheet :global(.f) small{top:59px}
+  .sheet :global(.consent){font-size:12px}
+}
+/* phones: the page behind stays still */
+@media (hover:none){:global(html):has(.dialog[open]) :global(body){overflow:hidden}}
+@media (prefers-reduced-motion:reduce){.sheet,.dialog[open] .sheet{transform:none;transition:none}}

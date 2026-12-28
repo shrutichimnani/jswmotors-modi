@@ -8,7 +8,7 @@ import Faq, { type FaqItem } from '@/components/Faq';
 import SectionNav, { type NavSection } from '@/components/SectionNav';
 import PageMotion from '@/components/PageMotion';
 import { ColourPicker, TrimPicker } from '@/components/CombatPickers';
-import { ArrowLong, ArrowOut } from '@/components/icons';
+import { ArrowOut } from '@/components/icons';
 import { MAPS, PHONE } from '@/lib/locations';
 import { d } from '@/lib/reveal';
 import { mainViewport } from '@/lib/site';
@@ -46,13 +46,13 @@ const SECTIONS: NavSection[] = [
   { id: 'variants', label: 'Variants' },
   { id: 'own', label: 'Ownership' },
   { id: 'faq', label: 'FAQ' },
-  { id: 'register', label: 'Test Drive' },
+  { id: 'register', label: 'Enquire Now' },
 ];
 
 export default function CombatPage() {
   return (
     <>
-      <SiteHeader page="combat" registerHref="#register" startsOnDark vignette={false} />
+      <SiteHeader page="combat" startsOnDark vignette={false} />
       {/* Opening: a small window onto the centre of the hero that opens to full screen (CSS only, see combat.css). */}
       <div className="intro wide" aria-hidden="true"><i></i><span>Mobility, reimagined.</span><span>Now in Thane and Kalyan.</span></div>
 
@@ -69,7 +69,6 @@ export default function CombatPage() {
             <p className="sub" data-r="" style={d(700)}>The plug-in hybrid SUV from JSW Motors. Now at our showrooms in Thane and Kalyan.</p>
             <p className="hero-price" data-r="" style={d(850)}>Ex-showroom from<b>₹40,99,000*</b></p>
             <div className="btns" data-r="" style={d(1000)}>
-              <a className="btn solid" href="#register">Book a test drive <ArrowLong /></a>
               <a className="btn ghost" href={BROCHURE} target="_blank" rel="noopener">Brochure <svg className="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10" /></svg></a>
             </div>
             <div className="byline" data-r="" style={d(1200)}>
@@ -79,6 +78,9 @@ export default function CombatPage() {
             </div>
           </div>
         </section>
+
+        {/* Enquiry card: sits across the bottom edge of the hero */}
+        <div id="enquire"><LeadForm source="combat-hero" purposes={['test-drive', 'pre-reservation']} layout="bar" boxDelay={900} /></div>
 
         {/* 2 · AT A GLANCE */}
         <section id="glance">
@@ -268,15 +270,14 @@ export default function CombatPage() {
           </div>
         </section>
 
-        {/* 12 · BOOK A TEST DRIVE (keeps the id "register" so existing links still work) */}
+        {/* 12 · TEST DRIVE AND PRE-RESERVATION (keeps the id "register" so existing links still work) */}
         <section id="register">
           <div className="in">
             <div className="reg-head">
-              <h2 className="wide" data-r="" style={d(100)}>Book a Test Drive.</h2>
-              <p className="lead" data-r="" style={d(150)}>Leave your details, choose your showroom and our team will call you to arrange your drive in the JSW Combat.</p>
+              <h2 className="wide" data-r="" style={d(100)}>Enquire Now.</h2>
+              <p className="lead" data-r="" style={d(150)}>Book a test drive or pre-reserve your Combat. Our team will call you to confirm.</p>
             </div>
-            <LeadForm source="combat-page" ask="showroom" submitLabel="Book a Test Drive" formDelay={300}
-              success={{ title: 'Thank you.', text: 'We’ve received your request. Our team will call you to arrange your test drive.' }} />
+            <LeadForm source="combat-page" purposes={['test-drive', 'pre-reservation']} formDelay={300} />
             <div className="book-side" data-r="" style={d(250)}>
               <div className="stop"><span>Showroom</span><h3 className="wide">JSW Motors Modi Thane</h3><p>Times Square, Plot no. A11, B17, LBS Marg, near Raheja Gardens, Thane 400604</p><a href={MAPS.thane} target="_blank" rel="noopener noreferrer">Get directions</a></div>
               <div className="stop"><span>Showroom</span><h3 className="wide">JSW Motors Modi Kalyan</h3><p>Atlantic, Kalyan-Bhiwandi Road, near Ved Hospital, Kon, Kalyan 421311</p><a href={MAPS.kalyan} target="_blank" rel="noopener noreferrer">Get directions</a></div>

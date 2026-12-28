@@ -3,6 +3,7 @@ import './styles/contact-actions.css';
 import './styles/theme-dark.css';
 import { WhatsAppIcon } from '@/components/icons';
 import SideDock from '@/components/SideDock';
+import TestDriveDialog from '@/components/TestDriveDialog';
 import CookieBanner from '@/components/CookieBanner';
 import { CONSENT_KEY, consentState } from '@/lib/consent';
 import { WHATSAPP } from '@/lib/locations';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SideDock />
         <a className="wa" href={WHATSAPP.href} target="_blank" rel="noopener noreferrer" aria-label={`Chat with us on WhatsApp, ${WHATSAPP.label}`}><WhatsAppIcon /></a>
         <CookieBanner />
+        <TestDriveDialog />
       </body>
     </html>
   );

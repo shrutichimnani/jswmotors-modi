@@ -1,0 +1,49 @@
+/* Showroom dropdown and test drive calendar, matched to the form's text fields. */
+.root,.vars{--face:#fff;--ink:#1a1a1a;--soft:#5f5d59;--faint:#b9b7b1;--edge:#0000001a;--tint:#0000000d;--red:#a8232b}
+.root{position:relative}
+:global([data-theme='dark']) :is(.root,.vars){--face:#1b1f22;--ink:#f4f3f0;--soft:#b3b2ae;--faint:#5c5f61;--edge:#ffffff24;--tint:#ffffff14}
+
+.button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:54px;padding:18px 16px 2px;border:1px solid #00000026;border-radius:4px;background:#f7f6f3;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.button svg{flex:none;width:18px;height:18px;margin-top:-16px;fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.root[data-open] .chevron{transform:rotate(180deg)}
+.button:focus-visible,.root[data-open] .button{border-color:#00000066;box-shadow:0 0 0 3px #0000000d}
+.button[data-invalid]{border-color:#e5654f}
+:global([data-theme='dark']) .button{border-color:#ffffff30;background:#101314}
+:global([data-theme='dark']) :is(.button:focus-visible,.root[data-open] .button){border-color:#ffffff80;box-shadow:0 0 0 3px #ffffff14}
+:global([data-theme='dark']) .button[data-invalid]{border-color:#f0806f}
+@media (hover:hover) and (pointer:fine){.button:not([data-invalid]):hover{border-color:#00000059}:global([data-theme='dark']) .button:not([data-invalid]):hover{border-color:#ffffff66}}
+
+.panel{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;scroll-margin:12px;border:1px solid var(--edge);border-radius:8px;background:var(--face);color:var(--ink);box-shadow:0 2px 4px #0000000f,0 12px 32px #00000029;
+  transform-origin:50% 0;animation:panel-in .16s cubic-bezier(.23,1,.32,1)}
+.panel[data-up]{top:auto;bottom:calc(100% + 6px);transform-origin:50% 100%}
+@keyframes panel-in{from{opacity:0;transform:scale(.97)}}
+
+.list{margin:0;padding:6px;list-style:none}
+.list li{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0;padding:0 12px;border-radius:5px;font-size:14px;cursor:pointer}
+.list li[data-at]{background:var(--tint)}
+.list li svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.list li[aria-selected=true]{font-weight:600}
+.list li[aria-selected=true] svg{opacity:1}
+:global([data-theme='dark']) .list li svg{stroke:#e05059}
+
+.calendar{left:auto;width:min(320px,100vw - 56px);padding:14px}
+.head{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.head p{flex:1;margin:0;padding-left:8px;font-size:15px;font-weight:600}
+.head button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer;transition:background .15s ease}
+.head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.head button[aria-disabled=true]{color:var(--faint);cursor:default}
+.head button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.grid{outline:none;user-select:none;-webkit-user-select:none}
+.grid>div{display:grid;grid-template-columns:repeat(7,1fr)}
+.grid span{display:grid;place-items:center;height:40px;font-size:14px;font-variant-numeric:tabular-nums}
+.grid [role=columnheader]{height:30px;font-size:12px;color:var(--soft)}
+.day{border-radius:6px;cursor:pointer}
+.day[aria-disabled]{color:var(--faint);cursor:default}
+.day[aria-selected=true]{background:#a8232b;color:#fff;font-weight:600}
+.grid:focus-visible .day[data-at]{outline:2px solid var(--ink);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){
+  .day:not([aria-disabled],[aria-selected=true]):hover,.head button:not([aria-disabled=true]):hover{background:var(--tint)}
+}
+@media (max-width:560px){.button{height:56px;font-size:16px}.calendar{left:0;width:auto;padding:10px}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.button svg{transition:none}}

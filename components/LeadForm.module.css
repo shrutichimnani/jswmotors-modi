@@ -1,3 +1,73 @@
+/* Enquiry form: purpose tabs, then the questions for that purpose. "stack" is used in page sections, "bar" on the Combat hero. */
+.legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.stack,.bar):not(:global(.done)) form{display:block}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.name,.message{grid-column:1/-1}
+.fields :global(.consent),.fields :global(.submit),.fields :global(.formerr){margin-top:0}
+.in{animation:field-in .2s cubic-bezier(.23,1,.32,1)}
+@keyframes field-in{from{opacity:0;transform:translateY(6px)}}
+
+.tabs{min-width:0;margin:0;padding:0;border:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tabs label{position:relative;display:grid;place-items:center;min-height:46px;padding:4px;font-size:14px;font-weight:500;text-align:center;cursor:pointer;transition:background .2s ease,color .2s ease}
+.tabs input{appearance:none;position:absolute;inset:0;margin:0;cursor:pointer;border-radius:inherit}
+.tabs input:focus-visible{outline:2px solid #a8232b;outline-offset:-3px}
+.tabs span{position:relative;pointer-events:none}
+
+.stack .tabs{margin-bottom:20px;padding:4px;border:1px solid #00000026;border-radius:6px;background:#0000000a}
+.stack .tabs label{border-radius:4px;color:#55534f}
+.stack .tabs label:has(:checked){background:#1a1a1a;color:#fff}
+
+.bar{--face:#fbfaf7;border-radius:8px;background:var(--face);box-shadow:0 2px 4px #00000014,0 12px 32px #0000002e}
+.bar form{margin:0}
+.bar .tabs{border-radius:8px 8px 0 0;background:#1a1c1e;overflow:hidden}
+.bar .tabs label{min-height:54px;font-size:15px;color:#ffffffd9}
+.bar .tabs label:has(:checked){background:var(--face);color:#1a1a1a;font-weight:600}
+.bar .fields{padding:24px 24px 20px}
+.bar :global(.ok){margin:0;border:0;padding:40px 28px;background:none}
+.bar:global(.done){min-height:272px;display:grid;align-content:center;text-align:center}
+@media (hover:hover) and (pointer:fine){
+  .stack .tabs label:not(:has(:checked)):hover{color:#1a1a1a}
+  .bar .tabs label:not(:has(:checked)):hover{background:#2b2e31;color:#fff}
+}
+/* Desktop: slim, so the car and the whole card fit on the first screen. Its height is --card-h in combat.css. */
+@media (min-width:901px){
+  .bar .tabs label{min-height:42px;font-size:14px}
+  .bar .fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px;padding:16px 16px 14px}
+  .bar .name{grid-column:auto}
+  .bar .message{grid-column:span 2}
+  .bar .fields :global(.f) :is(input,textarea,button[data-picker]){height:46px;min-height:46px;padding:15px 14px 1px;font-size:13px}
+  .bar .fields :global(.f) label{left:14px;top:14px;font-size:13px}
+  .bar .fields :global(.f) :is(input:focus,input:not(:placeholder-shown),textarea:focus,textarea:not(:placeholder-shown),:has(>[data-filled]))+label{top:6px;font-size:9px}
+  .bar .fields :global(.f) button[data-picker] svg{margin-top:-14px}
+  .bar .fields :global(.f) small{top:48px}
+  .bar .fields :global(.submit){grid-column:3;order:1;height:46px;padding:0 20px;font-size:11px;letter-spacing:.14em;white-space:nowrap}
+  .bar .fields :global(.consent){order:2;line-height:18px}
+  .bar form[data-purpose='pre-reservation'] :global(.consent){grid-column:span 2;order:0;align-self:center}
+  .bar .fields :global(.formerr){order:3}
+  .bar:global(.done){min-height:var(--card-h)}
+}
+/* wide enough for every question on one row */
+@media (min-width:1180px){
+  .bar form .fields{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) auto}
+  .bar form[data-purpose='test-drive'] .fields{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto}
+  .bar form .fields .message{grid-column:1/4}
+  .bar form .fields :global(.submit){grid-column:auto}
+  .bar form[data-purpose] .fields :global(.consent){grid-column:1/-1;order:2}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:1fr}
+  .tabs label,.bar .tabs label{font-size:13px;letter-spacing:-.005em}
+  .bar .fields{padding:20px 16px 18px}
+}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
+
+:global([data-theme='dark']) .stack .tabs{border-color:#ffffff24;background:#ffffff0a}
+:global([data-theme='dark']) .stack .tabs label{color:#b3b2ae}
+:global([data-theme='dark']) .stack .tabs label:has(:checked){background:#f4f3f0;color:#1a1a1a}
+:global([data-theme='dark']) .bar{--face:#15181a;box-shadow:0 0 0 1px #ffffff1f,0 12px 32px #00000066}
+:global([data-theme='dark']) .bar .tabs{background:#08090a}
+:global([data-theme='dark']) .bar .tabs label:has(:checked){color:#f4f3f0}
+
 /* Security check overlay: opens over a blurred form once the form is submitted. */
 .wrap{position:relative}
 

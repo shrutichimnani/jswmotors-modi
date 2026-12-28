@@ -43,7 +43,7 @@ const LEADERS = [
 export default function AboutPage() {
   return (
     <>
-      <SiteHeader page="about" registerHref="/#register" startsOnDark={false} />
+      <SiteHeader page="about" startsOnDark={false} />
 
       <main>
         {/* 1 · HERO */}

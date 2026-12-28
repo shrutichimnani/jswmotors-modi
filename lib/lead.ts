@@ -1,9 +1,10 @@
 // Server-only lead handling, used by app/api/submit/route.ts.
 // Verifies the Cloudflare Turnstile token, then forwards the lead to Google Sheets and n8n.
 import 'server-only';
-import { SHOWROOMS } from './locations';
+import { FIELDS, ORIGIN_FIELDS, PURPOSES, RULES, type LeadField } from './lead-fields';
+import { phoneNumber } from './phone';
 
-const SOURCES = new Set(['home-page', 'combat-page', 'contact-us-page']);
+const SOURCES = new Set(['home-page', 'combat-page', 'combat-hero', 'contact-us-page', 'nav-popup', 'side-panel-popup']);
 const clean = (v: unknown, max: number) =>
   String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
@@ -36,19 +37,15 @@ export async function handleLead(input: unknown, ip: string, env: LeadEnv = proc
   const token = clean(body.token, 2048);
   if (!token) return { status: 400, body: { ok: false, error: 'Please complete the security check.' } };
 
-  const fullName = clean(body.fullName, 100);
-  const showroom = clean(body.showroom, 40);
-  const email = clean(body.email, 120);
-  // Test drive forms ask for a showroom instead of a city; it also fills the sheet's existing City column.
-  const city = showroom || clean(body.city, 80);
-  const mobileNumber = clean(body.mobileNumber, 20).replace(/\D/g, '').slice(-10);
+  const purpose = PURPOSES.find(p => p.value === body.purpose)?.value;
   const formSource = clean(body.formSource, 40);
-  if ((showroom && !SHOWROOMS.some(s => s.value === showroom)) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+  // Only what this purpose asks for is read; anything else sent along is ignored.
+  const lead: Partial<Record<LeadField, string>> = {};
+  if (purpose) for (const f of FIELDS[purpose]) lead[f] = clean(body[f], f === 'message' ? 2000 : 120);
+  if (!purpose || !SOURCES.has(formSource) || FIELDS[purpose].some(f => !RULES[f](lead[f]!))) {
     return { status: 422, body: { ok: false, error: 'Please check your details and try again.' } };
   }
-  if (fullName.length < 2 || city.length < 2 || !/^\d{10}$/.test(mobileNumber) || !SOURCES.has(formSource)) {
-    return { status: 422, body: { ok: false, error: 'Please check your details and try again.' } };
-  }
+  lead.mobileNumber = phoneNumber(lead.mobileNumber!);
 
   try {
     if (!(await verifyTurnstile(token, ip, secret))) {
@@ -59,7 +56,9 @@ export async function handleLead(input: unknown, ip: string, env: LeadEnv = proc
     return { status: 502, body: { ok: false, error: 'Something went wrong, please try again.' } };
   }
 
-  const payload = JSON.stringify({ fullName, mobileNumber, city, formSource, email, ...(showroom && { showroom }) });
+  const origin = Object.fromEntries(ORIGIN_FIELDS.map(f => [f, clean(body[f], 150)]));
+  // For test drives the showroom is also sent as the city, which n8n already reads.
+  const payload = JSON.stringify({ purpose, ...lead, ...(lead.showroom && { city: lead.showroom }), formSource, ...origin });
   const post = (url: string) => fetch(url, {
     method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(15000),
   });

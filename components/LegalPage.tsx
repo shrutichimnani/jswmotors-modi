@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LANDING } from '@/lib/nav';
+import { LANDING, TEST_DRIVE } from '@/lib/nav';
 import ContactNumbers from './ContactNumbers';
 import ThemeToggle from './ThemeToggle';
 
@@ -13,7 +13,7 @@ export default function LegalPage({ title, updated, footerLink, children }: { ti
         <a href={LANDING.href} aria-label="JSW Motors home"><img src="/assets/jsw-motors-logo.png" alt="JSW Motors" width="2000" height="294" /></a>
         <div className="head-acts">
           <ThemeToggle />
-          <a className="btn-pill" href="/#register"><span className="long">Book a </span>Test Drive</a>
+          <a className="btn-pill" {...TEST_DRIVE}><span className="long">Book a </span>Test Drive</a>
         </div>
       </header>
 

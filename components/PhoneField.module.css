@@ -1,0 +1,32 @@
+/* Country picker inside the phone field. !important: the field's own padding and label position are set per form. */
+.country{--ink:#1a1a1a;--soft:#5f5d59;position:absolute;z-index:1;left:1px;top:1px;height:52px;width:88px;display:flex;align-items:center;gap:6px;padding:0 0 0 12px;border:0;border-radius:3px 0 0 3px;background:none;color:var(--ink);font:inherit;font-size:14px;letter-spacing:0;cursor:pointer;outline:none}
+:global([data-theme='dark']) .country{--ink:#f4f3f0;--soft:#b3b2ae}
+.country::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:1px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.country img,.list img{flex:none;width:21px;height:14px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px #0000001f}
+.country svg{flex:none;width:13px;height:13px;margin-left:auto;margin-right:9px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.country[aria-expanded=true] svg{transform:rotate(180deg)}
+.country:focus-visible{outline:2px solid #a8232b;outline-offset:-3px}
+@media (hover:hover) and (pointer:fine){.country:hover{background:#8080801a}}
+.number{padding-left:100px!important}
+.number~label{left:101px!important}
+
+.panel{right:auto;width:300px;max-width:calc(100vw - 56px)}
+.panel .search{display:block;width:calc(100% - 16px)!important;height:42px!important;min-height:0!important;margin:8px 8px 0;padding:0 12px!important;border:1px solid var(--edge)!important;border-radius:5px;background:var(--tint)!important;box-shadow:none!important;color:var(--ink);font:inherit;font-size:14px!important;outline:none}
+.panel .search:focus{border-color:var(--soft)!important}
+.panel .search::placeholder{color:var(--soft);opacity:1}
+.list{position:relative;max-height:228px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.list li{gap:10px;min-height:40px;padding:0 10px;color:var(--ink)}
+.name{flex:1;min-width:0;line-height:1.3}
+.code{color:var(--soft);font-variant-numeric:tabular-nums}
+.none{margin:0;padding:6px 20px 20px;color:var(--soft);font-size:14px}
+@media (hover:hover) and (pointer:fine){.list li:hover{background:var(--tint)}}
+
+@media (min-width:901px){:global([data-form=bar]) .country{height:44px;width:82px;padding-left:10px;font-size:13px}:global([data-form=bar]) .number{padding-left:92px!important}:global([data-form=bar]) .number~label{left:93px!important}}
+@media (max-width:560px){
+  .country{height:54px;font-size:16px;width:98px}
+  .number{padding-left:110px!important}
+  .number~label{left:111px!important}
+  .panel{right:0;width:auto;max-width:none}
+  .panel .search{font-size:16px!important}
+}
+@media (prefers-reduced-motion:reduce){.country svg{transition:none}}

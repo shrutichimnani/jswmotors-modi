@@ -189,7 +189,7 @@ form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* 6 · FAQ */
 #faq .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,120px);align-items:start}
-#faq .side{position:sticky;top:140px}
+#faq .side{position:static;padding:0}
 .qa{border-top:1px solid #ffffff1f}
 .qa details{border-bottom:1px solid #ffffff14}
 .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:clamp(15px,1.25vw,18px);letter-spacing:.01em;color:var(--white);transition:color .3s}
@@ -230,7 +230,6 @@ footer .soc a:hover svg{fill:var(--g30)}
   section{padding-top:104px;padding-bottom:72px}
   #jsw .in,#register .in,#faq .in{grid-template-columns:1fr}
   #register .box{grid-column:1}
-  #faq .side{position:static}
   .places{grid-template-columns:1fr}
   .hero-video::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.75) 100%)}
   #hero .sub,.cta{text-shadow:0 1px 14px #000,0 0 3px #000a}

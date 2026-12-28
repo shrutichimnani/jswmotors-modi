@@ -54,11 +54,19 @@
 /* legal pages: keep the last footer link clear of the WhatsApp button */
 @media(min-width:561px){:root body>footer{padding-right:max(var(--pad),108px)}}
 
-/* ---------- test drive form: showroom dropdown, matched to the text fields ---------- */
-.f select{appearance:none;width:100%;height:54px;padding:20px 44px 4px 16px;border:1px solid #00000026;border-radius:4px;background:#f7f6f3;color:var(--white);font:inherit;font-size:14px;outline:none;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
-.f select:focus{border-color:#00000066;box-shadow:0 0 0 3px #0000000d}
-.f select option{background:#fff;color:#1a1a1a}
-.f select:valid+label{top:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g10)}
-:root .f.err :is(input,select){border-color:#e5654f}
-.f select~svg{position:absolute;right:16px;top:19px;width:16px;height:16px;fill:none;stroke:var(--g50);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-@media(max-width:560px){.f select{font-size:16px;height:56px}}
+/* ---------- test drive form: showroom and date pickers (components/Pickers.tsx) ---------- */
+.f :has(>[data-filled])+label{top:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g10)}
+:root .f.err input{border-color:#e5654f}
+/* let an open panel run past the edge of its section, over what follows */
+section:has(form){overflow:visible}
+section:has(form)>.in:has([aria-expanded=true]){z-index:3}
+
+/* ---------- enquiry form: message box, matched to the text fields ---------- */
+:root .f textarea{display:block;width:100%;height:54px;min-height:54px;max-height:220px;padding:22px 16px 6px;border:1px solid #00000026;border-radius:4px;background:#f7f6f3;color:var(--white);font:inherit;font-size:14px;line-height:1.45;resize:vertical;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+:root .f textarea:focus{border-color:#00000066;box-shadow:0 0 0 3px #0000000d}
+.f textarea:is(:focus,:not(:placeholder-shown))+label{top:7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g10)}
+:root .f.err textarea{border-color:#e5654f}
+:root[data-theme=dark] .f textarea{background:#101314;border-color:#ffffff30}
+:root[data-theme=dark] .f textarea:focus{border-color:#ffffff80;box-shadow:0 0 0 3px #ffffff14}
+:root[data-theme=dark] .f.err textarea{border-color:#f0806f}
+@media(max-width:560px){:root .f textarea{height:96px;font-size:16px}}

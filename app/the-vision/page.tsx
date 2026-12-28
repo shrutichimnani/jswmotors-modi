@@ -34,7 +34,7 @@ const FAQ: FaqItem[] = [
 export default function HomePage() {
   return (
     <>
-      <SiteHeader page="home" registerHref="#register" startsOnDark />
+      <SiteHeader page="home" startsOnDark />
 
       <main>
         {/* 1 · HERO */}
@@ -116,10 +116,9 @@ export default function HomePage() {
         {/* 5 · BOOK A TEST DRIVE (keeps the id "register" so existing links still work) */}
         <section id="register">
           <div className="in">
-            <LeadForm source="home-page" ask="showroom" submitLabel="Book a Test Drive" formDelay={300}
-              success={{ title: 'Thank you.', text: 'We’ve received your request. Our team will call you to arrange your test drive.' }}>
-              <h2 className="wide" data-r="" style={d(100)}>Book a Test Drive.</h2>
-              <p className="lead" data-r="" style={d(150)}>Leave your details, choose your showroom and our team will call you to arrange your drive in the JSW Combat.</p>
+            <LeadForm source="home-page" formDelay={300}>
+              <h2 className="wide" data-r="" style={d(100)}>Enquire Now.</h2>
+              <p className="lead" data-r="" style={d(150)}>Book a test drive, pre-reserve your Combat or ask us a question. Our team will get back to you.</p>
             </LeadForm>
           </div>
         </section>

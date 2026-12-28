@@ -20,6 +20,7 @@ export default function TermsPage() {
         <h2>2. Registering your interest and test drives</h2>
         <ul>
           <li>Registering your interest means you would like to hear from us about JSW Motors and its vehicles. It does not create any obligation to buy, and it does not book or reserve a vehicle.</li>
+          <li>A pre-reservation made on this website is a request for our team to contact you. No payment is taken here, and a vehicle is reserved only once our team confirms it with you.</li>
           <li>A test drive booked on this website is a request. Our team will contact you to confirm the date and time, depending on availability.</li>
           <li>You must give accurate details and your own mobile number.</li>
           <li>By ticking the consent box you agree that we may contact you by phone, SMS, WhatsApp or email about JSW Motors launches, reservations and offers, as explained in our <a className="l" href="/privacy-policy">Privacy Policy</a>. You can withdraw this consent at any time.</li>
