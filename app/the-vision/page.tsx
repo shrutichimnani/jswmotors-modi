@@ -116,7 +116,7 @@ export default function HomePage() {
         {/* 5 · BOOK A TEST DRIVE (keeps the id "register" so existing links still work) */}
         <section id="register">
           <div className="in">
-            <LeadForm source="home-page" formDelay={300}>
+            <LeadForm source="vision-page" formDelay={300}>
               <h2 className="wide" data-r="" style={d(100)}>Enquire Now.</h2>
               <p className="lead" data-r="" style={d(150)}>Book a test drive, pre-reserve your Combat or ask us a question. Our team will get back to you.</p>
             </LeadForm>

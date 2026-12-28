@@ -4,7 +4,8 @@ import 'server-only';
 import { FIELDS, ORIGIN_FIELDS, PURPOSES, RULES, type LeadField } from './lead-fields';
 import { phoneNumber } from './phone';
 
-const SOURCES = new Set(['home-page', 'combat-page', 'combat-hero', 'contact-us-page', 'nav-popup', 'side-panel-popup']);
+// 'home-page' is the old name of 'vision-page': still accepted from pages opened before the rename.
+const SOURCES = new Set(['vision-page', 'home-page', 'combat-page', 'combat-hero', 'contact-us-page', 'nav-popup', 'side-panel-popup']);
 const clean = (v: unknown, max: number) =>
   String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 

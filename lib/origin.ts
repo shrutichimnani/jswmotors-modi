@@ -30,4 +30,5 @@ export function rememberOrigin() {
   try { sessionStorage.setItem(KEY, JSON.stringify(now)); } catch { /* storage blocked: only the current page's address is used */ }
 }
 
-export const leadOrigin = () => ({ ...(stored() ?? arrival()), page: location.pathname });
+// The landing page's address is just "/", so it is recorded as "/combat" (which also opens it).
+export const leadOrigin = () => ({ ...(stored() ?? arrival()), page: location.pathname === '/' ? '/combat' : location.pathname });

@@ -22,7 +22,7 @@ const COPY: Record<Purpose, { submit: string; success: string }> = {
 
 type Props = {
   /** Sent to the server so leads can be told apart. */
-  source: 'home-page' | 'combat-page' | 'combat-hero' | 'contact-us-page' | 'nav-popup' | 'side-panel-popup';
+  source: 'vision-page' | 'combat-page' | 'combat-hero' | 'contact-us-page' | 'nav-popup' | 'side-panel-popup';
   /** The purposes offered, first one selected. With only one there are no tabs. */
   purposes?: Purpose[];
   /** "bar" is the wide card across the bottom of the Combat hero. */

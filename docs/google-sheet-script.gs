@@ -7,7 +7,7 @@ const TEST_DRIVE_TAB_ID = 1001; // "Test Drive Leads"
 const PRE_RESERVATION_TAB_ID = 1002; // "Pre-Reservation Leads"
 
 // Where each lead came from, added after the tab's other columns.
-//   Page: the page the form was sent on ("/" is Combat). Form Source says which form: nav-popup is the pop-up from the header button, side-panel-popup from the red side panel.
+//   Page: the page the form was sent on ("/combat" is the landing page). Form Source says which form: nav-popup is the pop-up from the header button, side-panel-popup from the red side panel.
 //   Referrer: the website that sent the visitor. The UTM columns come from the tags in your ad and post links.
 const ORIGIN = [
   ["Page", "page"], ["Referrer", "referrer"], ["UTM Source", "utmSource"], ["UTM Medium", "utmMedium"],
