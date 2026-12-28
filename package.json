@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev --webpack -p 5173",
     "build": "next build --webpack",
-    "start": "next start -p 5173"
+    "start": "next start -p 5173",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "deploy": "npm run build:cloudflare && opennextjs-cloudflare deploy -- --keep-vars"
   },
   "engines": {
     "node": ">=20.9"
@@ -19,9 +21,11 @@
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.16.11",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }

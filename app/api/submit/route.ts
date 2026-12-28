@@ -18,7 +18,8 @@ function limited(ip: string) {
 }
 
 function clientIp(req: Request) {
-  return req.headers.get('x-nf-client-connection-ip')
+  return req.headers.get('cf-connecting-ip') // Cloudflare
+    || req.headers.get('x-nf-client-connection-ip') // Netlify
     || (req.headers.get('x-forwarded-for') || '').split(',')[0].trim()
     || '';
 }
