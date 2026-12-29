@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './styles/contact-actions.css';
 import './styles/theme-dark.css';
@@ -25,6 +26,18 @@ const GOOGLE_TAG = `
     d.head.appendChild(s);
   })(document);
 `;
+
+// Browser tab icon: the emblem with no background, white in dark mode and near-black in light mode.
+// The apple icon keeps its tile, because iPhones fill see-through icons with black.
+export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: '/icons/favicon-dark-mode.ico', sizes: 'any', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon.ico', sizes: 'any', media: '(prefers-color-scheme: light)' },
+    ],
+    apple: { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+  },
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
