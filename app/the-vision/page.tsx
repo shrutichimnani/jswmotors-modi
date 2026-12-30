@@ -28,7 +28,7 @@ const FAQ: FaqItem[] = [
   { q: 'How do I get in touch?', a: <><a href="#register">Book a test drive</a>, call us on <a href={PHONE.href}>{PHONE.label}</a>, or visit our showrooms in Thane and Kalyan.</> },
   { q: 'Where will my JSW Motors car be serviced?', a: <>At our JSW Motors Modi Thane workshop in Kothari Compound, Manpada, Thane West. Every Combat also gets 5 years of free 24×7 roadside assistance on 1800-234-1033.</> },
   { q: 'What warranty comes with the Combat?', a: <>JSW Motors covers the car for 5 years or 1,50,000 km, and the high-voltage battery and drive motor for 8 years or 1,50,000 km, whichever comes first. <a href="https://www.jswmotors.com/jsw-motors-limited-new-vehicle-warranty" target="_blank" rel="noopener">Read the warranty terms</a>.</> },
-  { q: 'What happens after I book a test drive?', a: <>Our team will call you to arrange a date and time at the showroom you chose. We may also contact you about JSW Motors launches, reservations and offers. You can withdraw your consent at any time. See our <a href="/privacy-policy">Privacy Policy</a>.</> },
+  { q: 'What happens after I book a test drive?', a: <>Our team will call you to arrange a date and time at the location you chose. We may also contact you about JSW Motors launches, reservations and offers. You can withdraw your consent at any time. See our <a href="/privacy-policy">Privacy Policy</a>.</> },
 ];
 
 export default function HomePage() {

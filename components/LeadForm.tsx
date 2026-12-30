@@ -176,7 +176,7 @@ export default function LeadForm({ source, purposes = ALL, layout = 'box', formD
           {purpose === 'test-drive' && <>
             <div className={f('showroom', s.in)}>
               <SelectField {...picker('showroom')} options={SHOWROOMS} />
-              {tail('showroom', 'Showroom', 'Please choose a showroom')}
+              {tail('showroom', 'Location', 'Please choose a location')}
             </div>
             <div className={f('testDriveDate', s.in)}>
               <DateField {...picker('testDriveDate')} first={firstDriveDate} />

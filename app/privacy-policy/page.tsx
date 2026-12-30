@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li>Your full name</li>
           <li>Your mobile number</li>
-          <li>The showroom and date you choose for a test drive</li>
+          <li>The location and date you choose for a test drive</li>
           <li>Any message you write to us</li>
           <li>Your email address, if you choose to give it</li>
           <li>Your consent to be contacted</li>
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
           <li>To arrange your test drive or follow up on your pre-reservation request, if you make one.</li>
           <li>To keep you updated about the JSW Combat and other JSW Motors vehicles, including reservations, prices and deliveries, and to answer your enquiry.</li>
           <li>To contact you by phone, SMS, WhatsApp or email about JSW Motors launches, reservations, offers and events, where you have agreed to this.</li>
-          <li>To understand interest by showroom and improve our services.</li>
+          <li>To understand interest by test drive location and improve our services.</li>
         </ul>
         <p>We process your information only with your consent, which you give by ticking the consent box on the form.</p>
 
